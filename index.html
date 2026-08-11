@@ -2,2242 +2,1913 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Happy Birthday Mai 🎂</title>
+    <title>Happy Birthday Mai 🎂</title>
 
-<style>
-
-/* =========================================================
+    <style>
+        /* =========================================================
    RESET
 ========================================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-html,
-body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
 
-body {
-    font-family:
-        "Segoe UI",
-        Arial,
-        sans-serif;
+        body {
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
-    background:
-        radial-gradient(
-            circle at 50% 35%,
-            #ffdce6 0%,
-            #ffa8c0 55%,
-            #ff819f 100%
-        );
-}
+            background:
+                radial-gradient(circle at 50% 35%,
+                    #ffdce6 0%,
+                    #ffa8c0 55%,
+                    #ff819f 100%);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    BACKGROUND
 ========================================================= */
 
-.bg-glow {
-    position: fixed;
-    inset: 0;
+        .bg-glow {
+            position: fixed;
+            inset: 0;
 
-    z-index: 1;
+            z-index: 1;
 
-    pointer-events: none;
+            pointer-events: none;
 
-    background:
-        radial-gradient(
-            circle at 20% 20%,
-            rgba(255,255,255,.35),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 80% 60%,
-            rgba(255,255,255,.20),
-            transparent 25%
-        );
-}
+            background:
+                radial-gradient(circle at 20% 20%,
+                    rgba(255, 255, 255, .35),
+                    transparent 25%),
+                radial-gradient(circle at 80% 60%,
+                    rgba(255, 255, 255, .20),
+                    transparent 25%);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    START / PLAY SCREEN
 ========================================================= */
 
-#startScreen {
-    position: fixed;
-    inset: 0;
+        #startScreen {
+            position: fixed;
+            inset: 0;
 
-    z-index: 1000;
+            z-index: 1000;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    background:
-        radial-gradient(
-            circle at 50% 35%,
-            #ffdce6 0%,
-            #ffa8c0 55%,
-            #ff819f 100%
-        );
+            background:
+                radial-gradient(circle at 50% 35%,
+                    #ffdce6 0%,
+                    #ffa8c0 55%,
+                    #ff819f 100%);
 
-    transition:
-        opacity .7s ease,
-        visibility .7s ease;
-}
+            transition:
+                opacity .7s ease,
+                visibility .7s ease;
+        }
 
-#startScreen.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
+        #startScreen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
 
 
-.start-card {
-    text-align: center;
+        .start-card {
+            text-align: center;
 
-    color: #67243d;
+            color: #67243d;
 
-    padding: 40px 25px;
+            padding: 40px 25px;
 
-    animation:
-        introFloat
-        2.5s
-        ease-in-out
-        infinite;
-}
+            animation:
+                introFloat 2.5s ease-in-out infinite;
+        }
 
 
-@keyframes introFloat {
+        @keyframes introFloat {
 
-    0%,
-    100% {
-        transform:
-            translateY(0);
-    }
+            0%,
+            100% {
+                transform:
+                    translateY(0);
+            }
 
-    50% {
-        transform:
-            translateY(-10px);
-    }
+            50% {
+                transform:
+                    translateY(-10px);
+            }
 
-}
-
-
-.start-emoji {
-    font-size:
-        clamp(
-            70px,
-            15vw,
-            120px
-        );
-
-    margin-bottom: 20px;
-
-    filter:
-        drop-shadow(
-            0 10px 25px
-            rgba(100,20,50,.18)
-        );
-}
+        }
 
 
-.start-card h1 {
-    font-size:
-        clamp(
-            32px,
-            7vw,
-            60px
-        );
+        .start-emoji {
+            font-size:
+                clamp(70px,
+                    15vw,
+                    120px);
 
-    margin-bottom: 10px;
-}
+            margin-bottom: 20px;
 
-
-.start-card p {
-    color:
-        rgba(
-            103,
-            36,
-            61,
-            .65
-        );
-
-    font-size: 16px;
-
-    margin-bottom: 28px;
-}
+            filter:
+                drop-shadow(0 10px 25px rgba(100, 20, 50, .18));
+        }
 
 
-/* =========================================================
+        .start-card h1 {
+            font-size:
+                clamp(32px,
+                    7vw,
+                    60px);
+
+            margin-bottom: 10px;
+        }
+
+
+        .start-card p {
+            color:
+                rgba(103,
+                    36,
+                    61,
+                    .65);
+
+            font-size: 16px;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================================================
    PLAY BUTTON
 ========================================================= */
 
-#playBtn {
-    position: relative;
+        #playBtn {
+            position: relative;
 
-    border: 0;
+            border: 0;
 
-    min-width: 180px;
-    height: 58px;
+            min-width: 180px;
+            height: 58px;
 
-    border-radius: 999px;
+            border-radius: 999px;
 
-    padding:
-        0 28px;
+            padding:
+                0 28px;
 
-    background:
-        #67243d;
+            background:
+                #67243d;
 
-    color: #fff;
+            color: #fff;
 
-    font-size: 18px;
-    font-weight: 600;
+            font-size: 18px;
+            font-weight: 600;
 
-    cursor: pointer;
+            cursor: pointer;
 
-    box-shadow:
-        0 12px 30px
-        rgba(103,36,61,.25);
+            box-shadow:
+                0 12px 30px rgba(103, 36, 61, .25);
 
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease,
-        background .2s ease;
-}
-
-
-#playBtn:hover {
-    transform:
-        translateY(-3px)
-        scale(1.03);
-
-    box-shadow:
-        0 16px 35px
-        rgba(103,36,61,.32);
-
-    background:
-        #792c49;
-}
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
+        }
 
 
-#playBtn:active {
-    transform:
-        scale(.97);
-}
+        #playBtn:hover {
+            transform:
+                translateY(-3px) scale(1.03);
+
+            box-shadow:
+                0 16px 35px rgba(103, 36, 61, .32);
+
+            background:
+                #792c49;
+        }
 
 
-#playBtn:disabled {
-    opacity: .65;
-
-    cursor: wait;
-
-    transform: none;
-}
+        #playBtn:active {
+            transform:
+                scale(.97);
+        }
 
 
-#playError {
-    min-height: 20px;
+        #playBtn:disabled {
+            opacity: .65;
 
-    margin-top: 14px;
+            cursor: wait;
 
-    color: #9a294e;
-
-    font-size: 13px;
-}
+            transform: none;
+        }
 
 
-/* =========================================================
+        #playError {
+            min-height: 20px;
+
+            margin-top: 14px;
+
+            color: #9a294e;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
    BALLOON LAYER
 ========================================================= */
 
-#balloonLayer {
-    position: fixed;
+        #balloonLayer {
+            position: fixed;
 
-    inset: 0;
+            inset: 0;
 
-    z-index: 5;
+            z-index: 5;
 
-    overflow: hidden;
+            overflow: hidden;
 
-    pointer-events: none;
-}
+            pointer-events: none;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    BALLOON
 ========================================================= */
 
-.balloon {
-    position: absolute;
+        .balloon {
+            position: absolute;
 
-    bottom: -180px;
+            bottom: -180px;
 
-    width:
-        var(--balloon-width);
+            width:
+                var(--balloon-width);
 
-    height:
-        var(--balloon-height);
+            height:
+                var(--balloon-height);
 
-    background:
-        var(--balloon-color);
+            background:
+                var(--balloon-color);
 
-    border-radius:
-        50% 50% 46% 46%
-        /
-        55% 55% 45% 45%;
+            border-radius:
+                50% 50% 46% 46% / 55% 55% 45% 45%;
 
-    cursor: pointer;
+            cursor: pointer;
 
-    pointer-events: auto;
+            pointer-events: auto;
 
-    touch-action: manipulation;
+            touch-action: manipulation;
 
-    box-shadow:
-        inset -14px -10px 22px
-        rgba(75,20,45,.14),
+            box-shadow:
+                inset -14px -10px 22px rgba(75, 20, 45, .14),
 
-        inset 10px 7px 18px
-        rgba(255,255,255,.30),
+                inset 10px 7px 18px rgba(255, 255, 255, .30),
 
-        0 12px 25px
-        rgba(100,20,55,.14);
+                0 12px 25px rgba(100, 20, 55, .14);
 
-    animation:
-        balloonRise
-        var(--duration)
-        linear
-        forwards;
+            animation:
+                balloonRise var(--duration) linear forwards;
 
-    transform-origin:
-        center bottom;
+            transform-origin:
+                center bottom;
 
-    user-select: none;
+            user-select: none;
 
-    -webkit-tap-highlight-color:
-        transparent;
-}
+            -webkit-tap-highlight-color:
+                transparent;
+        }
 
 
-/* Shine */
+        /* Shine */
 
-.balloon .balloon-shine {
-    position: absolute;
+        .balloon .balloon-shine {
+            position: absolute;
 
-    left: 20%;
-    top: 18%;
+            left: 20%;
+            top: 18%;
 
-    width: 19%;
-    height: 27%;
+            width: 19%;
+            height: 27%;
 
-    border-radius: 50%;
+            border-radius: 50%;
 
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            .37
-        );
+            background:
+                rgba(255,
+                    255,
+                    255,
+                    .37);
 
-    transform:
-        rotate(18deg);
+            transform:
+                rotate(18deg);
 
-    filter:
-        blur(1px);
+            filter:
+                blur(1px);
 
-    pointer-events: none;
-}
+            pointer-events: none;
+        }
 
 
-/* Knot */
+        /* Knot */
 
-.balloon::before {
-    content: "";
+        .balloon::before {
+            content: "";
 
-    position: absolute;
+            position: absolute;
 
-    left: 50%;
-    bottom: -9px;
+            left: 50%;
+            bottom: -9px;
 
-    transform:
-        translateX(-50%);
+            transform:
+                translateX(-50%);
 
-    width: 0;
-    height: 0;
+            width: 0;
+            height: 0;
 
-    border-left:
-        7px solid transparent;
+            border-left:
+                7px solid transparent;
 
-    border-right:
-        7px solid transparent;
+            border-right:
+                7px solid transparent;
 
-    border-top:
-        12px solid
-        var(--balloon-color);
-}
-
-
-/* String */
-
-.balloon::after {
-    content: "";
-
-    position: absolute;
-
-    left: 50%;
-    top:
-        calc(100% + 8px);
-
-    width: 1px;
-    height: 70px;
-
-    background:
-        rgba(
-            100,
-            55,
-            75,
-            .48
-        );
-
-    transform:
-        translateX(-50%)
-        rotate(
-            var(--string-angle)
-        );
-
-    transform-origin:
-        top center;
-}
+            border-top:
+                12px solid var(--balloon-color);
+        }
 
 
-/* =========================================================
+        /* String */
+
+        .balloon::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            top:
+                calc(100% + 8px);
+
+            width: 1px;
+            height: 70px;
+
+            background:
+                rgba(100,
+                    55,
+                    75,
+                    .48);
+
+            transform:
+                translateX(-50%) rotate(var(--string-angle));
+
+            transform-origin:
+                top center;
+        }
+
+
+        /* =========================================================
    BALLOON MOVEMENT
 ========================================================= */
 
-@keyframes balloonRise {
+        @keyframes balloonRise {
 
-    0% {
-        transform:
-            translate3d(
-                0,
-                0,
-                0
-            )
-            rotate(
-                -3deg
-            );
-    }
+            0% {
+                transform:
+                    translate3d(0,
+                        0,
+                        0) rotate(-3deg);
+            }
 
-    20% {
-        transform:
-            translate3d(
-                var(--sway1),
-                -25vh,
-                0
-            )
-            rotate(
-                4deg
-            );
-    }
+            20% {
+                transform:
+                    translate3d(var(--sway1),
+                        -25vh,
+                        0) rotate(4deg);
+            }
 
-    40% {
-        transform:
-            translate3d(
-                var(--sway2),
-                -50vh,
-                0
-            )
-            rotate(
-                -4deg
-            );
-    }
+            40% {
+                transform:
+                    translate3d(var(--sway2),
+                        -50vh,
+                        0) rotate(-4deg);
+            }
 
-    60% {
-        transform:
-            translate3d(
-                var(--sway3),
-                -75vh,
-                0
-            )
-            rotate(
-                4deg
-            );
-    }
+            60% {
+                transform:
+                    translate3d(var(--sway3),
+                        -75vh,
+                        0) rotate(4deg);
+            }
 
-    80% {
-        transform:
-            translate3d(
-                var(--sway4),
-                -100vh,
-                0
-            )
-            rotate(
-                -3deg
-            );
-    }
+            80% {
+                transform:
+                    translate3d(var(--sway4),
+                        -100vh,
+                        0) rotate(-3deg);
+            }
 
-    100% {
-        transform:
-            translate3d(
-                var(--final-sway),
-                -135vh,
-                0
-            )
-            rotate(
-                3deg
-            );
-    }
+            100% {
+                transform:
+                    translate3d(var(--final-sway),
+                        -135vh,
+                        0) rotate(3deg);
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    BALLOON POP
 ========================================================= */
 
-.balloon.popping {
-    animation: none !important;
+        .balloon.popping {
+            animation: none !important;
 
-    pointer-events: none;
+            pointer-events: none;
 
-    transform:
-        scale(1.18);
+            transform:
+                scale(1.18);
 
-    opacity: 0;
+            opacity: 0;
 
-    transition:
-        transform .08s ease,
-        opacity .08s ease;
-}
+            transition:
+                transform .08s ease,
+                opacity .08s ease;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    BALLOON PIECES
 ========================================================= */
 
-.balloon-piece {
-    position: fixed;
+        .balloon-piece {
+            position: fixed;
 
-    z-index: 25;
+            z-index: 25;
 
-    width: 10px;
-    height: 13px;
+            width: 10px;
+            height: 13px;
 
-    border-radius:
-        50% 30% 50% 35%;
+            border-radius:
+                50% 30% 50% 35%;
 
-    pointer-events: none;
+            pointer-events: none;
 
-    background:
-        var(--piece-color);
+            background:
+                var(--piece-color);
 
-    animation:
-        balloonPieceFly
-        .65s
-        cubic-bezier(
-            .17,
-            .67,
-            .35,
-            1
-        )
-        forwards;
-}
+            animation:
+                balloonPieceFly .65s cubic-bezier(.17,
+                    .67,
+                    .35,
+                    1) forwards;
+        }
 
 
-@keyframes balloonPieceFly {
+        @keyframes balloonPieceFly {
 
-    0% {
-        opacity: 1;
+            0% {
+                opacity: 1;
 
-        transform:
-            translate(
-                -50%,
-                -50%
-            )
-            scale(1)
-            rotate(0deg);
-    }
+                transform:
+                    translate(-50%,
+                        -50%) scale(1) rotate(0deg);
+            }
 
-    100% {
-        opacity: 0;
+            100% {
+                opacity: 0;
 
-        transform:
-            translate(
-                calc(
-                    -50% +
-                    var(--piece-x)
-                ),
-                calc(
-                    -50% +
-                    var(--piece-y)
-                )
-            )
-            scale(.35)
-            rotate(
-                var(--piece-rotate)
-            );
-    }
+                transform:
+                    translate(calc(-50% + var(--piece-x)),
+                        calc(-50% + var(--piece-y))) scale(.35) rotate(var(--piece-rotate));
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    POP FLASH
 ========================================================= */
 
-.pop-flash {
-    position: fixed;
+        .pop-flash {
+            position: fixed;
 
-    z-index: 24;
+            z-index: 24;
 
-    width: 20px;
-    height: 20px;
+            width: 20px;
+            height: 20px;
 
-    border-radius: 50%;
+            border-radius: 50%;
 
-    border:
-        3px solid
-        rgba(
-            255,
-            255,
-            255,
-            .8
-        );
+            border:
+                3px solid rgba(255,
+                    255,
+                    255,
+                    .8);
 
-    pointer-events: none;
+            pointer-events: none;
 
-    transform:
-        translate(
-            -50%,
-            -50%
-        )
-        scale(.2);
+            transform:
+                translate(-50%,
+                    -50%) scale(.2);
 
-    animation:
-        popFlash
-        .35s
-        ease-out
-        forwards;
-}
+            animation:
+                popFlash .35s ease-out forwards;
+        }
 
 
-@keyframes popFlash {
+        @keyframes popFlash {
 
-    0% {
-        opacity: .9;
+            0% {
+                opacity: .9;
 
-        transform:
-            translate(
-                -50%,
-                -50%
-            )
-            scale(.2);
-    }
+                transform:
+                    translate(-50%,
+                        -50%) scale(.2);
+            }
 
-    100% {
-        opacity: 0;
+            100% {
+                opacity: 0;
 
-        transform:
-            translate(
-                -50%,
-                -50%
-            )
-            scale(3.8);
-    }
+                transform:
+                    translate(-50%,
+                        -50%) scale(3.8);
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    BALLOON HINT
 ========================================================= */
 
-#balloonHint {
-    position: fixed;
+        #balloonHint {
+            position: fixed;
 
-    left: 50%;
-    bottom: 18px;
+            left: 50%;
+            bottom: 18px;
 
-    z-index: 90;
+            z-index: 90;
 
-    transform:
-        translate(
-            -50%,
-            15px
-        );
+            transform:
+                translate(-50%,
+                    15px);
 
-    padding:
-        9px 16px;
+            padding:
+                9px 16px;
 
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            .35
-        );
+            border:
+                1px solid rgba(255,
+                    255,
+                    255,
+                    .35);
 
-    border-radius:
-        999px;
+            border-radius:
+                999px;
 
-    background:
-        rgba(
-            80,
-            31,
-            52,
-            .20
-        );
+            background:
+                rgba(80,
+                    31,
+                    52,
+                    .20);
 
-    backdrop-filter:
-        blur(10px);
+            backdrop-filter:
+                blur(10px);
 
-    color: white;
+            color: white;
 
-    font-size: 13px;
+            font-size: 13px;
 
-    opacity: 0;
+            opacity: 0;
 
-    pointer-events: none;
+            pointer-events: none;
 
-    white-space: nowrap;
+            white-space: nowrap;
 
-    transition:
-        opacity .5s ease,
-        transform .5s ease;
-}
+            transition:
+                opacity .5s ease,
+                transform .5s ease;
+        }
 
 
-#balloonHint.show {
-    opacity: 1;
+        #balloonHint.show {
+            opacity: 1;
 
-    transform:
-        translate(
-            -50%,
-            0
-        );
-}
+            transform:
+                translate(-50%,
+                    0);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    PAGE
 ========================================================= */
 
-.page {
-    position: relative;
+        .page {
+            position: relative;
 
-    z-index: 10;
+            z-index: 10;
 
-    width: 100%;
-    height: 100%;
+            width: 100%;
+            height: 100%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    overflow: hidden;
+            overflow: hidden;
 
-    pointer-events: none;
-}
+            pointer-events: none;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CONTENT
 ========================================================= */
 
-.content {
-    position: relative;
+        .content {
+            position: relative;
 
-    display: flex;
-    flex-direction: column;
+            display: flex;
+            flex-direction: column;
 
-    align-items: center;
-    justify-content: center;
+            align-items: center;
+            justify-content: center;
 
-    width:
-        min(
-            620px,
-            96vw
-        );
+            width:
+                min(620px,
+                    96vw);
 
-    min-height: 620px;
+            min-height: 620px;
 
-    transform:
-        translateY(-15px);
-}
+            transform:
+                translateY(-15px);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE STAGE
 ========================================================= */
 
-.cake-stage {
-    position: relative;
+        .cake-stage {
+            position: relative;
 
-    width: 430px;
-    height: 430px;
+            width: 430px;
+            height: 430px;
 
-    max-width: 94vw;
+            max-width: 94vw;
 
-    flex-shrink: 0;
-}
+            flex-shrink: 0;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    SHADOW
 ========================================================= */
 
-.cake-shadow {
-    position: absolute;
+        .cake-shadow {
+            position: absolute;
 
-    left: 50%;
-    bottom: 17px;
+            left: 50%;
+            bottom: 17px;
 
-    width: 340px;
-    height: 32px;
+            width: 340px;
+            height: 32px;
 
-    transform:
-        translateX(-50%);
+            transform:
+                translateX(-50%);
 
-    border-radius: 50%;
+            border-radius: 50%;
 
-    background:
-        rgba(
-            91,
-            37,
-            55,
-            .20
-        );
+            background:
+                rgba(91,
+                    37,
+                    55,
+                    .20);
 
-    filter: blur(16px);
+            filter: blur(16px);
 
-    opacity: 0;
+            opacity: 0;
 
-    transition:
-        opacity 1s ease;
-}
+            transition:
+                opacity 1s ease;
+        }
 
 
-.cake-shadow.show {
-    opacity: 1;
-}
+        .cake-shadow.show {
+            opacity: 1;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    PLATE
 ========================================================= */
 
-.plate {
-    position: absolute;
+        .plate {
+            position: absolute;
 
-    bottom: 27px;
-    left: 50%;
+            bottom: 27px;
+            left: 50%;
 
-    width: 390px;
-    height: 28px;
+            width: 390px;
+            height: 28px;
 
-    max-width: 90vw;
+            max-width: 90vw;
 
-    transform:
-        translateX(-50%)
-        scale(.3);
+            transform:
+                translateX(-50%) scale(.3);
 
-    opacity: 0;
+            opacity: 0;
 
-    border-radius: 50%;
+            border-radius: 50%;
 
-    background:
-        linear-gradient(
-            to bottom,
-            #ffffff,
-            #e9dfe3
-        );
+            background:
+                linear-gradient(to bottom,
+                    #ffffff,
+                    #e9dfe3);
 
-    box-shadow:
-        0 12px 20px
-        rgba(92,32,52,.20);
+            box-shadow:
+                0 12px 20px rgba(92, 32, 52, .20);
 
-    transition:
-        opacity .5s ease,
-        transform .7s
-        cubic-bezier(
-            .18,
-            .89,
-            .32,
-            1.4
-        );
-}
+            transition:
+                opacity .5s ease,
+                transform .7s cubic-bezier(.18,
+                    .89,
+                    .32,
+                    1.4);
+        }
 
 
-.plate.show {
-    opacity: 1;
+        .plate.show {
+            opacity: 1;
 
-    transform:
-        translateX(-50%)
-        scale(1);
-}
+            transform:
+                translateX(-50%) scale(1);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE LAYERS
 ========================================================= */
 
-.layer {
-    position: absolute;
+        .layer {
+            position: absolute;
 
-    left: 50%;
+            left: 50%;
 
-    opacity: 0;
+            opacity: 0;
 
-    transform:
-        translate(
-            -50%,
-            -700px
-        );
+            transform:
+                translate(-50%,
+                    -700px);
 
-    border-radius:
-        18px 18px
-        12px 12px;
+            border-radius:
+                18px 18px 12px 12px;
 
-    box-shadow:
-        inset 0 -10px
-        rgba(0,0,0,.07),
+            box-shadow:
+                inset 0 -10px rgba(0, 0, 0, .07),
 
-        0 6px 12px
-        rgba(75,20,40,.10);
-}
+                0 6px 12px rgba(75, 20, 40, .10);
+        }
 
 
-.layer.drop {
-    animation:
-        dropLayer
-        .75s
-        cubic-bezier(
-            .17,
-            .89,
-            .32,
-            1.3
-        )
-        forwards;
-}
+        .layer.drop {
+            animation:
+                dropLayer .75s cubic-bezier(.17,
+                    .89,
+                    .32,
+                    1.3) forwards;
+        }
 
 
-@keyframes dropLayer {
+        @keyframes dropLayer {
 
-    0% {
-        opacity: 1;
+            0% {
+                opacity: 1;
 
-        transform:
-            translate(
-                -50%,
-                -700px
-            );
-    }
+                transform:
+                    translate(-50%,
+                        -700px);
+            }
 
-    72% {
-        transform:
-            translate(
-                -50%,
-                12px
-            );
-    }
+            72% {
+                transform:
+                    translate(-50%,
+                        12px);
+            }
 
-    88% {
-        transform:
-            translate(
-                -50%,
-                -6px
-            );
-    }
+            88% {
+                transform:
+                    translate(-50%,
+                        -6px);
+            }
 
-    100% {
-        opacity: 1;
+            100% {
+                opacity: 1;
 
-        transform:
-            translate(
-                -50%,
-                0
-            );
-    }
+                transform:
+                    translate(-50%,
+                        0);
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE LAYER 1
 ========================================================= */
 
-.layer1 {
-    bottom: 50px;
+        .layer1 {
+            bottom: 50px;
 
-    width: 340px;
-    height: 83px;
+            width: 340px;
+            height: 83px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #d76d88,
-            #c95776
-        );
-}
+            background:
+                linear-gradient(135deg,
+                    #d76d88,
+                    #c95776);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE LAYER 2
 ========================================================= */
 
-.layer2 {
-    bottom: 125px;
+        .layer2 {
+            bottom: 125px;
 
-    width: 295px;
-    height: 75px;
+            width: 295px;
+            height: 75px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #e58a88,
-            #ce6d73
-        );
-}
+            background:
+                linear-gradient(135deg,
+                    #e58a88,
+                    #ce6d73);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE LAYER 3
 ========================================================= */
 
-.layer3 {
-    bottom: 192px;
+        .layer3 {
+            bottom: 192px;
 
-    width: 245px;
-    height: 68px;
+            width: 245px;
+            height: 68px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #eda18d,
-            #d98577
-        );
-}
+            background:
+                linear-gradient(135deg,
+                    #eda18d,
+                    #d98577);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE LAYER 4
 ========================================================= */
 
-.layer4 {
-    bottom: 252px;
+        .layer4 {
+            bottom: 252px;
 
-    width: 195px;
-    height: 58px;
+            width: 195px;
+            height: 58px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #f5b1a1,
-            #dd8f83
-        );
-}
+            background:
+                linear-gradient(135deg,
+                    #f5b1a1,
+                    #dd8f83);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CREAM
 ========================================================= */
 
-.cream {
-    position: absolute;
+        .cream {
+            position: absolute;
 
-    left: 50%;
-    bottom: 301px;
+            left: 50%;
+            bottom: 301px;
 
-    width: 202px;
-    height: 34px;
+            width: 202px;
+            height: 34px;
 
-    opacity: 0;
+            opacity: 0;
 
-    transform:
-        translate(
-            -50%,
-            -700px
-        );
+            transform:
+                translate(-50%,
+                    -700px);
 
-    border-radius:
-        55% 55%
-        35% 35%;
+            border-radius:
+                55% 55% 35% 35%;
 
-    background:
-        linear-gradient(
-            to bottom,
-            #fffefa,
-            #ffe9e3
-        );
+            background:
+                linear-gradient(to bottom,
+                    #fffefa,
+                    #ffe9e3);
 
-    box-shadow:
-        0 5px 10px
-        rgba(80,20,40,.10);
-}
+            box-shadow:
+                0 5px 10px rgba(80, 20, 40, .10);
+        }
 
 
-.cream.drop {
-    animation:
-        dropLayer
-        .75s
-        cubic-bezier(
-            .17,
-            .89,
-            .32,
-            1.3
-        )
-        forwards;
-}
+        .cream.drop {
+            animation:
+                dropLayer .75s cubic-bezier(.17,
+                    .89,
+                    .32,
+                    1.3) forwards;
+        }
 
 
-.cream::before,
-.cream::after {
-    content: "";
+        .cream::before,
+        .cream::after {
+            content: "";
 
-    position: absolute;
+            position: absolute;
 
-    top: 20px;
+            top: 20px;
 
-    background:
-        #ffeae4;
+            background:
+                #ffeae4;
 
-    border-radius:
-        0 0 15px 15px;
-}
-
-
-.cream::before {
-    left: 35px;
-
-    width: 22px;
-    height: 27px;
-}
+            border-radius:
+                0 0 15px 15px;
+        }
 
 
-.cream::after {
-    right: 43px;
+        .cream::before {
+            left: 35px;
 
-    width: 18px;
-    height: 20px;
-}
+            width: 22px;
+            height: 27px;
+        }
 
 
-/* =========================================================
+        .cream::after {
+            right: 43px;
+
+            width: 18px;
+            height: 20px;
+        }
+
+
+        /* =========================================================
    CANDLE
 ========================================================= */
 
-.candle {
-    position: absolute;
+        .candle {
+            position: absolute;
 
-    left: 50%;
-    bottom: 327px;
+            left: 50%;
+            bottom: 327px;
 
-    width: 17px;
-    height: 75px;
+            width: 17px;
+            height: 75px;
 
-    opacity: 0;
+            opacity: 0;
 
-    transform:
-        translate(
-            -50%,
-            -500px
-        );
+            transform:
+                translate(-50%,
+                    -500px);
 
-    border-radius:
-        6px 6px 3px 3px;
+            border-radius:
+                6px 6px 3px 3px;
 
-    background:
-        repeating-linear-gradient(
-            45deg,
-            #ffffff 0,
-            #ffffff 8px,
-            #ff608f 8px,
-            #ff608f 16px
-        );
+            background:
+                repeating-linear-gradient(45deg,
+                    #ffffff 0,
+                    #ffffff 8px,
+                    #ff608f 8px,
+                    #ff608f 16px);
 
-    box-shadow:
-        inset -3px 0 4px
-        rgba(0,0,0,.08);
-}
+            box-shadow:
+                inset -3px 0 4px rgba(0, 0, 0, .08);
+        }
 
 
-.candle.drop {
-    animation:
-        candleDrop
-        .7s
-        cubic-bezier(
-            .17,
-            .89,
-            .32,
-            1.3
-        )
-        forwards;
-}
+        .candle.drop {
+            animation:
+                candleDrop .7s cubic-bezier(.17,
+                    .89,
+                    .32,
+                    1.3) forwards;
+        }
 
 
-@keyframes candleDrop {
+        @keyframes candleDrop {
 
-    0% {
-        opacity: 1;
+            0% {
+                opacity: 1;
 
-        transform:
-            translate(
-                -50%,
-                -500px
-            );
-    }
+                transform:
+                    translate(-50%,
+                        -500px);
+            }
 
-    75% {
-        transform:
-            translate(
-                -50%,
-                7px
-            );
-    }
+            75% {
+                transform:
+                    translate(-50%,
+                        7px);
+            }
 
-    100% {
-        opacity: 1;
+            100% {
+                opacity: 1;
 
-        transform:
-            translate(
-                -50%,
-                0
-            );
-    }
+                transform:
+                    translate(-50%,
+                        0);
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    FLAME
 ========================================================= */
 
-.flame {
-    position: absolute;
+        .flame {
+            position: absolute;
 
-    left: 50%;
-    top: -39px;
+            left: 50%;
+            top: -39px;
 
-    width: 21px;
-    height: 38px;
+            width: 21px;
+            height: 38px;
 
-    opacity: 0;
+            opacity: 0;
 
-    transform:
-        translateX(-50%)
-        scale(.2);
+            transform:
+                translateX(-50%) scale(.2);
 
-    transform-origin:
-        center bottom;
+            transform-origin:
+                center bottom;
 
-    border-radius:
-        55% 55%
-        50% 50%
-        /
-        70% 70%
-        35% 35%;
+            border-radius:
+                55% 55% 50% 50% / 70% 70% 35% 35%;
 
-    background:
-        radial-gradient(
-            ellipse at 50% 75%,
-            #ffffff 0%,
-            #fff795 25%,
-            #ffc62f 50%,
-            #ff7b23 75%,
-            #ff3d30 100%
-        );
+            background:
+                radial-gradient(ellipse at 50% 75%,
+                    #ffffff 0%,
+                    #fff795 25%,
+                    #ffc62f 50%,
+                    #ff7b23 75%,
+                    #ff3d30 100%);
 
-    filter:
-        drop-shadow(
-            0 0 7px
-            #ffb42b
-        )
-        drop-shadow(
-            0 0 18px
-            rgba(
-                255,
-                95,
-                25,
-                .8
-            )
-        );
-}
+            filter:
+                drop-shadow(0 0 7px #ffb42b) drop-shadow(0 0 18px rgba(255,
+                        95,
+                        25,
+                        .8));
+        }
 
 
-.flame.show {
-    opacity: 1;
+        .flame.show {
+            opacity: 1;
 
-    animation:
-        flameAppear
-        .4s
-        forwards,
+            animation:
+                flameAppear .4s forwards,
 
-        flameMove
-        .13s
-        .4s
-        infinite
-        alternate;
-}
+                flameMove .13s .4s infinite alternate;
+        }
 
 
-@keyframes flameAppear {
+        @keyframes flameAppear {
 
-    from {
-        opacity: 0;
+            from {
+                opacity: 0;
 
-        transform:
-            translateX(-50%)
-            scale(.1);
-    }
+                transform:
+                    translateX(-50%) scale(.1);
+            }
 
-    to {
-        opacity: 1;
+            to {
+                opacity: 1;
 
-        transform:
-            translateX(-50%)
-            scale(1);
-    }
+                transform:
+                    translateX(-50%) scale(1);
+            }
 
-}
+        }
 
 
-@keyframes flameMove {
+        @keyframes flameMove {
 
-    from {
-        transform:
-            translateX(-50%)
-            scaleX(.88)
-            rotate(-3deg);
-    }
+            from {
+                transform:
+                    translateX(-50%) scaleX(.88) rotate(-3deg);
+            }
 
-    to {
-        transform:
-            translateX(-50%)
-            scaleX(1.08)
-            rotate(3deg);
-    }
+            to {
+                transform:
+                    translateX(-50%) scaleX(1.08) rotate(3deg);
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    MESSAGE
 ========================================================= */
 
-.message {
-    position: relative;
+        .message {
+            position: relative;
 
-    width: 100%;
+            width: 100%;
 
-    margin-top: 8px;
+            margin-top: 8px;
 
-    padding:
-        0 20px;
+            padding:
+                0 20px;
 
-    text-align: center;
+            text-align: center;
 
-    opacity: 0;
+            opacity: 0;
 
-    transform:
-        translateY(25px)
-        scale(.94);
+            transform:
+                translateY(25px) scale(.94);
 
-    transition:
-        opacity .9s ease,
-        transform .9s
-        cubic-bezier(
-            .17,
-            .89,
-            .32,
-            1.25
-        );
-}
+            transition:
+                opacity .9s ease,
+                transform .9s cubic-bezier(.17,
+                    .89,
+                    .32,
+                    1.25);
+        }
 
 
-.message.show {
-    opacity: 1;
+        .message.show {
+            opacity: 1;
 
-    transform:
-        translateY(0)
-        scale(1);
-}
+            transform:
+                translateY(0) scale(1);
+        }
 
 
-.message h1 {
-    margin:
-        0 0 10px;
+        .message h1 {
+            margin:
+                0 0 10px;
 
-    color:
-        #67243d;
+            color:
+                #67243d;
 
-    font-size:
-        clamp(
-            32px,
-            7vw,
-            58px
-        );
+            font-size:
+                clamp(32px,
+                    7vw,
+                    58px);
 
-    line-height: 1.05;
+            line-height: 1.05;
 
-    text-shadow:
-        0 3px 15px
-        rgba(255,255,255,.35);
-}
+            text-shadow:
+                0 3px 15px rgba(255, 255, 255, .35);
+        }
 
 
 
 
-/* =========================================================
+        /* =========================================================
    CONFETTI
 ========================================================= */
 
-.confetti {
-    position: fixed;
+        .confetti {
+            position: fixed;
 
-    top: -35px;
+            top: -35px;
 
-    z-index: 30;
+            z-index: 30;
 
-    pointer-events: none;
+            pointer-events: none;
 
-    border-radius: 2px;
+            border-radius: 2px;
 
-    animation:
-        confettiFall
-        linear
-        forwards;
-}
+            animation:
+                confettiFall linear forwards;
+        }
 
 
-@keyframes confettiFall {
+        @keyframes confettiFall {
 
-    0% {
-        transform:
-            translate3d(
-                0,
-                -50px,
-                0
-            )
-            rotate(0deg);
+            0% {
+                transform:
+                    translate3d(0,
+                        -50px,
+                        0) rotate(0deg);
 
-        opacity: 1;
-    }
+                opacity: 1;
+            }
 
-    25% {
-        transform:
-            translate3d(
-                20px,
-                25vh,
-                0
-            )
-            rotate(180deg);
-    }
+            25% {
+                transform:
+                    translate3d(20px,
+                        25vh,
+                        0) rotate(180deg);
+            }
 
-    50% {
-        transform:
-            translate3d(
-                -20px,
-                50vh,
-                0
-            )
-            rotate(360deg);
-    }
+            50% {
+                transform:
+                    translate3d(-20px,
+                        50vh,
+                        0) rotate(360deg);
+            }
 
-    75% {
-        transform:
-            translate3d(
-                18px,
-                75vh,
-                0
-            )
-            rotate(540deg);
-    }
+            75% {
+                transform:
+                    translate3d(18px,
+                        75vh,
+                        0) rotate(540deg);
+            }
 
-    100% {
-        transform:
-            translate3d(
-                -10px,
-                calc(100vh + 100px),
-                0
-            )
-            rotate(720deg);
+            100% {
+                transform:
+                    translate3d(-10px,
+                        calc(100vh + 100px),
+                        0) rotate(720deg);
 
-        opacity: .15;
-    }
+                opacity: .15;
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    AUDIO CONTROLS
 ========================================================= */
 
-#audioControls {
-    position: fixed;
+        #audioControls {
+            position: fixed;
 
-    top: 18px;
-    right: 18px;
+            top: 18px;
+            right: 18px;
 
-    z-index: 100;
+            z-index: 100;
 
-    display: flex;
-    flex-direction: column;
+            display: flex;
+            flex-direction: column;
 
-    align-items: flex-end;
+            align-items: flex-end;
 
-    gap: 8px;
+            gap: 8px;
 
-    opacity: 0;
+            opacity: 0;
 
-    pointer-events: none;
+            pointer-events: none;
 
-    transform:
-        translateY(-8px);
+            transform:
+                translateY(-8px);
 
-    transition:
-        opacity .5s ease,
-        transform .5s ease;
-}
-
-
-#audioControls.show {
-    opacity: 1;
-
-    pointer-events: auto;
-
-    transform:
-        translateY(0);
-}
+            transition:
+                opacity .5s ease,
+                transform .5s ease;
+        }
 
 
-/* =========================================================
+        #audioControls.show {
+            opacity: 1;
+
+            pointer-events: auto;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =========================================================
    MUTE BUTTON
 ========================================================= */
 
-#muteBtn {
-    height: 46px;
+        #muteBtn {
+            height: 46px;
 
-    padding:
-        0 15px;
+            padding:
+                0 15px;
 
-    display: flex;
+            display: flex;
 
-    align-items: center;
-    justify-content: center;
+            align-items: center;
+            justify-content: center;
 
-    gap: 7px;
+            gap: 7px;
 
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            .45
-        );
+            border:
+                1px solid rgba(255,
+                    255,
+                    255,
+                    .45);
 
-    border-radius: 999px;
+            border-radius: 999px;
 
-    background:
-        rgba(
-            80,
-            31,
-            52,
-            .25
-        );
+            background:
+                rgba(80,
+                    31,
+                    52,
+                    .25);
 
-    color: white;
+            color: white;
 
-    font-size: 14px;
+            font-size: 14px;
 
-    font-family:
-        "Segoe UI",
-        Arial,
-        sans-serif;
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
-    cursor: pointer;
+            cursor: pointer;
 
-    backdrop-filter:
-        blur(12px);
+            backdrop-filter:
+                blur(12px);
 
-    box-shadow:
-        0 5px 20px
-        rgba(
-            65,
-            20,
-            40,
-            .15
-        );
+            box-shadow:
+                0 5px 20px rgba(65,
+                    20,
+                    40,
+                    .15);
 
-    transition:
-        transform .2s ease,
-        background .2s ease;
-}
+            transition:
+                transform .2s ease,
+                background .2s ease;
+        }
 
 
-#muteBtn:hover {
-    transform:
-        translateY(-2px);
+        #muteBtn:hover {
+            transform:
+                translateY(-2px);
 
-    background:
-        rgba(
-            80,
-            31,
-            52,
-            .40
-        );
-}
+            background:
+                rgba(80,
+                    31,
+                    52,
+                    .40);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    VOLUME
 ========================================================= */
 
-#volumeBox {
-    width: 190px;
-    height: 44px;
+        #volumeBox {
+            width: 190px;
+            height: 44px;
 
-    padding:
-        0 12px;
+            padding:
+                0 12px;
 
-    display: flex;
+            display: flex;
 
-    align-items: center;
+            align-items: center;
 
-    gap: 8px;
+            gap: 8px;
 
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            .35
-        );
+            border:
+                1px solid rgba(255,
+                    255,
+                    255,
+                    .35);
 
-    border-radius: 999px;
+            border-radius: 999px;
 
-    background:
-        rgba(
-            80,
-            31,
-            52,
-            .22
-        );
+            background:
+                rgba(80,
+                    31,
+                    52,
+                    .22);
 
-    backdrop-filter:
-        blur(12px);
+            backdrop-filter:
+                blur(12px);
 
-    box-shadow:
-        0 5px 20px
-        rgba(
-            65,
-            20,
-            40,
-            .10
-        );
-}
+            box-shadow:
+                0 5px 20px rgba(65,
+                    20,
+                    40,
+                    .10);
+        }
 
 
-.volume-icon {
-    font-size: 13px;
+        .volume-icon {
+            font-size: 13px;
 
-    pointer-events: none;
-}
+            pointer-events: none;
+        }
 
 
-#volumeSlider {
-    flex: 1;
+        #volumeSlider {
+            flex: 1;
 
-    min-width: 0;
+            min-width: 0;
 
-    cursor: pointer;
+            cursor: pointer;
 
-    accent-color:
-        #ffffff;
-}
+            accent-color:
+                #ffffff;
+        }
 
 
 
-/* =========================================================
+        /* =========================================================
    BLOW CANDLE BUTTON
 ========================================================= */
 
-#blowCandleBtn {
-    position: fixed;
+        #blowCandleBtn {
+            position: fixed;
 
-    /*
+            /*
         Desktop:
         يظهر في المساحة الفاضية على يمين الكيكة.
     */
-    right: clamp(28px, 12vw, 180px);
-    top: 50%;
+            right: clamp(28px, 12vw, 180px);
+            top: 50%;
 
-    z-index: 120;
+            z-index: 120;
 
-    transform:
-        translateY(-50%)
-        translateX(18px)
-        scale(.94);
+            transform:
+                translateY(-50%) translateX(18px) scale(.94);
 
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
 
-    min-width: 210px;
-    height: 52px;
+            min-width: 210px;
+            height: 52px;
 
-    padding: 0 22px;
+            padding: 0 22px;
 
-    border:
-        1px solid
-        rgba(255,255,255,.48);
+            border:
+                1px solid rgba(255, 255, 255, .48);
 
-    border-radius: 999px;
+            border-radius: 999px;
 
-    background:
-        rgba(103,36,61,.88);
+            background:
+                rgba(103, 36, 61, .88);
 
-    color: #fff;
+            color: #fff;
 
-    font-family:
-        "Segoe UI",
-        Arial,
-        sans-serif;
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
 
-    font-size: 15px;
-    font-weight: 600;
+            font-size: 15px;
+            font-weight: 600;
 
-    cursor: pointer;
+            cursor: pointer;
 
-    backdrop-filter:
-        blur(12px);
+            backdrop-filter:
+                blur(12px);
 
-    box-shadow:
-        0 12px 30px
-        rgba(103,36,61,.25);
+            box-shadow:
+                0 12px 30px rgba(103, 36, 61, .25);
 
-    transition:
-        opacity .45s ease,
-        visibility .45s ease,
-        transform .45s ease,
-        background .2s ease,
-        box-shadow .2s ease;
-}
+            transition:
+                opacity .45s ease,
+                visibility .45s ease,
+                transform .45s ease,
+                background .2s ease,
+                box-shadow .2s ease;
+        }
 
-#blowCandleBtn.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+        #blowCandleBtn.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
 
-    transform:
-        translateY(-50%)
-        translateX(0)
-        scale(1);
-}
+            transform:
+                translateY(-50%) translateX(0) scale(1);
+        }
 
-#blowCandleBtn:hover {
-    background:
-        rgba(121,44,73,.97);
+        #blowCandleBtn:hover {
+            background:
+                rgba(121, 44, 73, .97);
 
-    box-shadow:
-        0 16px 36px
-        rgba(103,36,61,.32);
+            box-shadow:
+                0 16px 36px rgba(103, 36, 61, .32);
 
-    transform:
-        translateY(calc(-50% - 2px))
-        scale(1.02);
-}
+            transform:
+                translateY(calc(-50% - 2px)) scale(1.02);
+        }
 
-#blowCandleBtn:active {
-    transform:
-        translateY(-50%)
-        scale(.98);
-}
+        #blowCandleBtn:active {
+            transform:
+                translateY(-50%) scale(.98);
+        }
 
-#blowCandleBtn.finished {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
+        #blowCandleBtn.finished {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    CAKE EXIT TRANSITION
 ========================================================= */
 
-.page {
-    transition:
-        opacity .75s ease,
-        transform .75s
-        cubic-bezier(.22,.8,.25,1);
-}
+        .page {
+            transition:
+                opacity .75s ease,
+                transform .75s cubic-bezier(.22, .8, .25, 1);
+        }
 
-body.ending-cake .page {
-    opacity: 0;
+        body.ending-cake .page {
+            opacity: 0;
 
-    transform:
-        translateX(-90px)
-        scale(.96);
-}
+            transform:
+                translateX(-90px) scale(.96);
+        }
 
 
-/* =========================================================
+        /* =========================================================
    FINAL SCREEN
 ========================================================= */
 
-#finalScreen {
-    position: fixed;
-    inset: 0;
+        #finalScreen {
+            position: fixed;
+            inset: 0;
 
-    z-index: 900;
+            z-index: 900;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    padding: 30px;
+            padding: 30px;
 
-    background:
-        radial-gradient(
-            circle at 50% 38%,
-            #ffe3eb 0%,
-            #ffadc4 52%,
-            #ff86a3 100%
-        );
+            background:
+                radial-gradient(circle at 50% 38%,
+                    #ffe3eb 0%,
+                    #ffadc4 52%,
+                    #ff86a3 100%);
 
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
 
-    transition:
-        opacity .8s ease,
-        visibility .8s ease;
-}
+            transition:
+                opacity .8s ease,
+                visibility .8s ease;
+        }
 
-#finalScreen.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
+        #finalScreen.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
 
-.final-content {
-    text-align: center;
+        .final-content {
+            text-align: center;
 
-    color: #67243d;
+            color: #67243d;
 
-    opacity: 0;
+            opacity: 0;
 
-    transform:
-        translateY(24px)
-        scale(.94);
-}
+            transform:
+                translateY(24px) scale(.94);
+        }
 
-#finalScreen.show .final-content {
-    animation:
-        finalMessageIn
-        .9s
-        .18s
-        cubic-bezier(.17,.89,.32,1.2)
-        forwards;
-}
+        #finalScreen.show .final-content {
+            animation:
+                finalMessageIn .9s .18s cubic-bezier(.17, .89, .32, 1.2) forwards;
+        }
 
-.final-small {
-    margin-bottom: 12px;
+        .final-small {
+            margin-bottom: 12px;
 
-    font-size:
-        clamp(
-            18px,
-            2.4vw,
-            25px
-        );
+            font-size:
+                clamp(18px,
+                    2.4vw,
+                    25px);
 
-    color:
-        rgba(103,36,61,.64);
+            color:
+                rgba(103, 36, 61, .64);
 
-    letter-spacing: .04em;
-}
+            letter-spacing: .04em;
+        }
 
-.final-title {
-    margin: 0;
+        .final-title {
+            margin: 0;
 
-    font-size:
-        clamp(
-            52px,
-            9vw,
-            105px
-        );
+            font-size:
+                clamp(52px,
+                    9vw,
+                    105px);
 
-    line-height: .98;
+            line-height: .98;
 
-    font-weight: 750;
+            font-weight: 750;
 
-    letter-spacing: -.045em;
+            letter-spacing: -.045em;
 
-    text-shadow:
-        0 5px 25px
-        rgba(255,255,255,.34);
-}
+            text-shadow:
+                0 5px 25px rgba(255, 255, 255, .34);
+        }
 
 
-.final-heart {
-    display: inline-block;
+        .final-heart {
+            display: inline-block;
 
-    margin-top: 24px;
+            margin-top: 24px;
 
-    font-size:
-        clamp(
-            35px,
-            6vw,
-            60px
-        );
+            font-size:
+                clamp(35px,
+                    6vw,
+                    60px);
 
-    animation:
-        finalHeartBeat
-        1.4s
-        ease-in-out
-        infinite;
-}
+            animation:
+                finalHeartBeat 1.4s ease-in-out infinite;
+        }
 
-@keyframes finalMessageIn {
+        @keyframes finalMessageIn {
 
-    from {
-        opacity: 0;
+            from {
+                opacity: 0;
 
-        transform:
-            translateY(24px)
-            scale(.94);
-    }
+                transform:
+                    translateY(24px) scale(.94);
+            }
 
-    to {
-        opacity: 1;
+            to {
+                opacity: 1;
 
-        transform:
-            translateY(0)
-            scale(1);
-    }
-}
+                transform:
+                    translateY(0) scale(1);
+            }
+        }
 
-@keyframes finalHeartBeat {
+        @keyframes finalHeartBeat {
 
-    0%,
-    100% {
-        transform:
-            scale(1);
-    }
+            0%,
+            100% {
+                transform:
+                    scale(1);
+            }
 
-    50% {
-        transform:
-            scale(1.1);
-    }
-}
+            50% {
+                transform:
+                    scale(1.1);
+            }
+        }
 
 
-/* =========================================================
+        /* =========================================================
    FLAME OUT + SMOKE
 ========================================================= */
 
-.flame.blown-out {
-    animation:
-        flameOut
-        .55s
-        ease-out
-        forwards !important;
-}
+        .flame.blown-out {
+            animation:
+                flameOut .55s ease-out forwards !important;
+        }
 
-@keyframes flameOut {
+        @keyframes flameOut {
 
-    0% {
-        opacity: 1;
+            0% {
+                opacity: 1;
 
-        transform:
-            translateX(-50%)
-            scale(1)
-            rotate(0deg);
+                transform:
+                    translateX(-50%) scale(1) rotate(0deg);
 
-        filter:
-            drop-shadow(
-                0 0 7px
-                #ffb42b
-            )
-            drop-shadow(
-                0 0 18px
-                rgba(255,95,25,.8)
-            );
-    }
+                filter:
+                    drop-shadow(0 0 7px #ffb42b) drop-shadow(0 0 18px rgba(255, 95, 25, .8));
+            }
 
-    45% {
-        opacity: .75;
+            45% {
+                opacity: .75;
 
-        transform:
-            translateX(-50%)
-            translateX(7px)
-            scale(.7,.95)
-            rotate(14deg);
-    }
+                transform:
+                    translateX(-50%) translateX(7px) scale(.7, .95) rotate(14deg);
+            }
 
-    100% {
-        opacity: 0;
+            100% {
+                opacity: 0;
 
-        transform:
-            translateX(-50%)
-            translateX(12px)
-            translateY(-7px)
-            scale(.05,.35)
-            rotate(22deg);
+                transform:
+                    translateX(-50%) translateX(12px) translateY(-7px) scale(.05, .35) rotate(22deg);
 
-        filter: none;
-    }
-}
+                filter: none;
+            }
+        }
 
 
-.candle.extinguished::after {
-    content: "";
+        .candle.extinguished::after {
+            content: "";
 
-    position: absolute;
+            position: absolute;
 
-    left: 50%;
-    top: -16px;
+            left: 50%;
+            top: -16px;
 
-    width: 9px;
-    height: 9px;
+            width: 9px;
+            height: 9px;
 
-    border-radius: 50%;
+            border-radius: 50%;
 
-    background:
-        rgba(95,73,82,.32);
+            background:
+                rgba(95, 73, 82, .32);
 
-    transform:
-        translateX(-50%);
+            transform:
+                translateX(-50%);
 
-    filter:
-        blur(2px);
+            filter:
+                blur(2px);
 
-    pointer-events: none;
+            pointer-events: none;
 
-    animation:
-        candleSmoke
-        2.2s
-        ease-out
-        forwards;
-}
+            animation:
+                candleSmoke 2.2s ease-out forwards;
+        }
 
 
-@keyframes candleSmoke {
+        @keyframes candleSmoke {
 
-    0% {
-        opacity: .55;
+            0% {
+                opacity: .55;
 
-        transform:
-            translateX(-50%)
-            translate(0,0)
-            scale(.75);
-    }
+                transform:
+                    translateX(-50%) translate(0, 0) scale(.75);
+            }
 
-    35% {
-        opacity: .38;
+            35% {
+                opacity: .38;
 
-        transform:
-            translateX(-50%)
-            translate(7px,-20px)
-            scale(1.35);
-    }
+                transform:
+                    translateX(-50%) translate(7px, -20px) scale(1.35);
+            }
 
-    70% {
-        opacity: .20;
+            70% {
+                opacity: .20;
 
-        transform:
-            translateX(-50%)
-            translate(-4px,-43px)
-            scale(1.9);
-    }
+                transform:
+                    translateX(-50%) translate(-4px, -43px) scale(1.9);
+            }
 
-    100% {
-        opacity: 0;
+            100% {
+                opacity: 0;
 
-        transform:
-            translateX(-50%)
-            translate(8px,-70px)
-            scale(2.45);
-    }
-}
+                transform:
+                    translateX(-50%) translate(8px, -70px) scale(2.45);
+            }
+        }
 
 
-/* =========================================================
+        /* =========================================================
    FINISHED STATE
 ========================================================= */
 
-body.experience-finished #balloonLayer {
-    pointer-events: none;
-}
+        body.experience-finished #balloonLayer {
+            pointer-events: none;
+        }
 
-body.experience-finished .balloon,
-body.experience-finished .confetti,
-body.experience-finished .balloon-piece,
-body.experience-finished .pop-flash {
-    pointer-events: none !important;
-}
+        body.experience-finished .balloon,
+        body.experience-finished .confetti,
+        body.experience-finished .balloon-piece,
+        body.experience-finished .pop-flash {
+            pointer-events: none !important;
+        }
 
 
-/* =========================================================
+        /* =========================================================
    MOBILE
 ========================================================= */
 
-@media (
-    max-width: 600px
-) {
+        @media (max-width: 600px) {
 
-    .content {
-        min-height: 540px;
+            .content {
+                min-height: 540px;
 
-        transform:
-            translateY(-5px);
-    }
+                transform:
+                    translateY(-5px);
+            }
 
 
-    .cake-stage {
-        transform:
-            scale(.76);
+            .cake-stage {
+                transform:
+                    scale(.76);
 
-        transform-origin:
-            center bottom;
+                transform-origin:
+                    center bottom;
 
-        margin-bottom:
-            -95px;
-    }
-
-
-    .message {
-        margin-top: 15px;
-
-        padding:
-            0 18px;
-    }
+                margin-bottom:
+                    -95px;
+            }
 
 
-    .message h1 {
-        font-size:
-            clamp(
-                30px,
-                9vw,
-                48px
-            );
-    }
+            .message {
+                margin-top: 15px;
+
+                padding:
+                    0 18px;
+            }
 
 
-    #audioControls {
-        top: 12px;
-        right: 12px;
-    }
+            .message h1 {
+                font-size:
+                    clamp(30px,
+                        9vw,
+                        48px);
+            }
 
 
-    #muteBtn {
-        height: 42px;
-
-        padding:
-            0 12px;
-
-        font-size: 12px;
-    }
+            #audioControls {
+                top: 12px;
+                right: 12px;
+            }
 
 
-    #volumeBox {
-        width: 155px;
-        height: 40px;
-    }
+            #muteBtn {
+                height: 42px;
+
+                padding:
+                    0 12px;
+
+                font-size: 12px;
+            }
 
 
-    #balloonHint {
-        bottom: 12px;
+            #volumeBox {
+                width: 155px;
+                height: 40px;
+            }
 
-        font-size: 11px;
-    }
+
+            #balloonHint {
+                bottom: 12px;
+
+                font-size: 11px;
+            }
 
 
-    #blowCandleBtn {
-        /*
+            #blowCandleBtn {
+                /*
             على الموبايل مفيش مساحة جانبية كفاية،
             فينزل تحت في النص.
         */
-        right: auto;
-        left: 50%;
-        top: auto;
-        bottom: 58px;
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: 58px;
 
-        min-width: 190px;
-        height: 46px;
+                min-width: 190px;
+                height: 46px;
 
-        padding: 0 18px;
+                padding: 0 18px;
 
-        font-size: 13px;
+                font-size: 13px;
 
-        transform:
-            translateX(-50%)
-            translateY(14px)
-            scale(.94);
-    }
+                transform:
+                    translateX(-50%) translateY(14px) scale(.94);
+            }
 
 
-    #blowCandleBtn.show {
-        transform:
-            translateX(-50%)
-            translateY(0)
-            scale(1);
-    }
+            #blowCandleBtn.show {
+                transform:
+                    translateX(-50%) translateY(0) scale(1);
+            }
 
 
-    #blowCandleBtn:hover {
-        transform:
-            translateX(-50%)
-            translateY(-2px)
-            scale(1.02);
-    }
+            #blowCandleBtn:hover {
+                transform:
+                    translateX(-50%) translateY(-2px) scale(1.02);
+            }
 
 
-    #blowCandleBtn:active {
-        transform:
-            translateX(-50%)
-            scale(.98);
-    }
+            #blowCandleBtn:active {
+                transform:
+                    translateX(-50%) scale(.98);
+            }
 
-}
+        }
 
 
-/* =========================================================
+        /* =========================================================
    SHORT SCREENS
 ========================================================= */
 
-@media (
-    max-height: 650px
-) {
+        @media (max-height: 650px) {
 
-    .content {
-        transform:
-            translateY(-5px)
-            scale(.85);
+            .content {
+                transform:
+                    translateY(-5px) scale(.85);
 
-        transform-origin:
-            center;
-    }
+                transform-origin:
+                    center;
+            }
 
-}
-
-</style>
+        }
+    </style>
 
 </head>
 
@@ -2245,2328 +1916,2122 @@ body.experience-finished .pop-flash {
 <body>
 
 
-<!-- ======================================================
+    <!-- ======================================================
      MUSIC
 ====================================================== -->
 
-<audio
-    id="birthdayMusic"
-    src="happy-birthday.mp3"
-    preload="auto"
-    loop
-></audio>
+    <audio id="birthdayMusic" src="happy-birthday.mp3" preload="auto" loop></audio>
 
 
 
-<!-- ======================================================
+    <!-- ======================================================
      BACKGROUND
 ====================================================== -->
 
-<div class="bg-glow"></div>
+    <div class="bg-glow"></div>
 
 
 
-<!-- ======================================================
+    <!-- ======================================================
      BALLOONS
 ====================================================== -->
 
-<div id="balloonLayer"></div>
+    <div id="balloonLayer"></div>
 
 
 
-<!-- ======================================================
+    <!-- ======================================================
      BALLOON HINT
 ====================================================== -->
 
-<div id="balloonHint">
-    🎈 Tap the balloons to pop them!
-</div>
+    <div id="balloonHint">
+        🎈 Tap the balloons to pop them!
+    </div>
 
 
-<!-- ======================================================
+    <!-- ======================================================
      BLOW CANDLE BUTTON
 ====================================================== -->
 
-<button
-    id="blowCandleBtn"
-    type="button"
->
-    🕯️ Blow Out the Candle
-</button>
-
-
-<!-- ======================================================
-     FINAL HAPPY BIRTHDAY SCREEN
-====================================================== -->
-
-<div id="finalScreen">
-
-    <div class="final-content">
-
-        <div class="final-small">
-            wishing you a beautiful day 💗✨
-        </div>
-
-        <h1 class="final-title">
-            Happy Birthday Mai!
-        </h1>
-
-        <div class="final-heart">
-            ❤️ 🎂
-        </div>
-
-    </div>
-
-</div>
-
-
-
-<!-- ======================================================
-     FIRST PLAY SCREEN
-====================================================== -->
-
-<div id="startScreen">
-
-    <div class="start-card">
-
-        <div class="start-emoji">
-            🎂
-        </div>
-
-        <h1>
-            A Little Surprise For You
-        </h1>
-
-        <p>
-            Turn your volume up ❤️
-        </p>
-
-        <button
-            id="playBtn"
-            type="button"
-        >
-            ▶ Play
-        </button>
-
-        <div id="playError"></div>
-
-    </div>
-
-</div>
-
-
-
-<!-- ======================================================
-     AUDIO CONTROLS
-====================================================== -->
-
-<div id="audioControls">
-
-    <button
-        id="muteBtn"
-        type="button"
-    >
-
-        <span id="muteIcon">
-            🔊
-        </span>
-
-        <span id="muteText">
-            Sound On
-        </span>
-
+    <button id="blowCandleBtn" type="button">
+        🕯️ Blow Out the Candle
     </button>
 
 
-    <div id="volumeBox">
+    <!-- ======================================================
+     FINAL HAPPY BIRTHDAY SCREEN
+====================================================== -->
 
-        <span class="volume-icon">
-            🔈
-        </span>
+    <div id="finalScreen">
 
+        <div class="final-content">
 
-        <input
-            id="volumeSlider"
-            type="range"
-            min="0"
-            max="100"
-            value="35"
-            aria-label="Music volume"
-        >
+            <div class="final-small">
+                wishing you a beautiful day 💗✨
+            </div>
 
+            <h1 class="final-title">
+                Happy Birthday Mai!
+            </h1>
 
-        <span class="volume-icon">
-            🔊
-        </span>
+            <div class="final-heart">
+                ❤️ 🎂
+            </div>
+
+        </div>
 
     </div>
 
-</div>
+
+
+    <!-- ======================================================
+     FIRST PLAY SCREEN
+====================================================== -->
+
+    <div id="startScreen">
+
+        <div class="start-card">
+
+            <div class="start-emoji">
+                🎂
+            </div>
+
+            <h1>
+                A Little Surprise For You
+            </h1>
+
+            <p>
+                Turn your volume up ❤️
+            </p>
+
+            <button id="playBtn" type="button">
+                ▶ Play
+            </button>
+
+            <div id="playError"></div>
+
+        </div>
+
+    </div>
 
 
 
-<!-- ======================================================
+    <!-- ======================================================
+     AUDIO CONTROLS
+====================================================== -->
+
+    <div id="audioControls">
+
+        <button id="muteBtn" type="button">
+
+            <span id="muteIcon">
+                🔊
+            </span>
+
+            <span id="muteText">
+                Sound On
+            </span>
+
+        </button>
+
+
+        <div id="volumeBox">
+
+            <span class="volume-icon">
+                🔈
+            </span>
+
+
+            <input id="volumeSlider" type="range" min="0" max="100" value="35" aria-label="Music volume">
+
+
+            <span class="volume-icon">
+                🔊
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ======================================================
      PAGE
 ====================================================== -->
 
-<div class="page">
+    <div class="page">
 
-    <div class="content">
+        <div class="content">
 
 
-        <!-- ==============================================
+            <!-- ==============================================
              CAKE
         =============================================== -->
 
-        <div class="cake-stage">
+            <div class="cake-stage">
 
 
-            <div
-                class="cake-shadow"
-                id="cakeShadow"
-            ></div>
+                <div class="cake-shadow" id="cakeShadow"></div>
 
 
-            <div
-                class="plate"
-                id="plate"
-            ></div>
+                <div class="plate" id="plate"></div>
 
 
-            <div
-                class="layer layer1"
-                id="layer1"
-            ></div>
+                <div class="layer layer1" id="layer1"></div>
 
 
-            <div
-                class="layer layer2"
-                id="layer2"
-            ></div>
+                <div class="layer layer2" id="layer2"></div>
 
 
-            <div
-                class="layer layer3"
-                id="layer3"
-            ></div>
+                <div class="layer layer3" id="layer3"></div>
 
 
-            <div
-                class="layer layer4"
-                id="layer4"
-            ></div>
+                <div class="layer layer4" id="layer4"></div>
 
 
-            <div
-                class="cream"
-                id="cream"
-            ></div>
+                <div class="cream" id="cream"></div>
 
 
-            <div
-                class="candle"
-                id="candle"
-            >
+                <div class="candle" id="candle">
 
-                <div
-                    class="flame"
-                    id="flame"
-                ></div>
+                    <div class="flame" id="flame"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==============================================
+             TEXT
+        =============================================== -->
+
+            <div class="message" id="message">
+
+                <h1>
+                    Happy Birthday! 🎂
+                </h1>
 
             </div>
 
         </div>
 
-
-
-        <!-- ==============================================
-             TEXT
-        =============================================== -->
-
-        <div
-            class="message"
-            id="message"
-        >
-
-            <h1>
-                Happy Birthday! 🎂
-            </h1>
-
-        </div>
-
     </div>
 
-</div>
 
 
+    <script>
 
-<script>
-
-/* =========================================================
-   SETTINGS
-========================================================= */
-
-/*
-    Music volume
-    0.35 = 35%
-*/
-
-const MUSIC_VOLUME =
-    0.35;
-
-
-
-/* =========================================================
-   ELEMENTS
-========================================================= */
-
-const startScreen =
-    document.getElementById(
-        "startScreen"
-    );
-
-
-const playBtn =
-    document.getElementById(
-        "playBtn"
-    );
-
-
-const playError =
-    document.getElementById(
-        "playError"
-    );
-
-
-const audioControls =
-    document.getElementById(
-        "audioControls"
-    );
-
-
-const balloonLayer =
-    document.getElementById(
-        "balloonLayer"
-    );
-
-
-const balloonHint =
-    document.getElementById(
-        "balloonHint"
-    );
-
-
-const blowCandleBtn =
-    document.getElementById(
-        "blowCandleBtn"
-    );
-
-
-const finalScreen =
-    document.getElementById(
-        "finalScreen"
-    );
-
-
-const plate =
-    document.getElementById(
-        "plate"
-    );
-
-
-const layer1 =
-    document.getElementById(
-        "layer1"
-    );
-
-
-const layer2 =
-    document.getElementById(
-        "layer2"
-    );
-
-
-const layer3 =
-    document.getElementById(
-        "layer3"
-    );
-
-
-const layer4 =
-    document.getElementById(
-        "layer4"
-    );
-
-
-const cream =
-    document.getElementById(
-        "cream"
-    );
-
-
-const candle =
-    document.getElementById(
-        "candle"
-    );
-
-
-const flame =
-    document.getElementById(
-        "flame"
-    );
-
-
-const message =
-    document.getElementById(
-        "message"
-    );
-
-
-const cakeShadow =
-    document.getElementById(
-        "cakeShadow"
-    );
-
-
-const music =
-    document.getElementById(
-        "birthdayMusic"
-    );
-
-
-const muteBtn =
-    document.getElementById(
-        "muteBtn"
-    );
-
-
-const muteIcon =
-    document.getElementById(
-        "muteIcon"
-    );
-
-
-const muteText =
-    document.getElementById(
-        "muteText"
-    );
-
-
-const volumeSlider =
-    document.getElementById(
-        "volumeSlider"
-    );
-
-
-/* =========================================================
-   MUSIC
-========================================================= */
-
-let desiredVolume =
-    MUSIC_VOLUME;
-
-
-music.volume =
-    MUSIC_VOLUME;
-
-
-music.loop =
-    true;
-
-
-volumeSlider.value =
-    Math.round(
-        MUSIC_VOLUME *
-        100
-    );
-
-
-
-/* =========================================================
-   POP AUDIO
-========================================================= */
-
-let popAudioContext =
-    null;
-
-
-function preparePopAudio() {
-
-    try {
-
-        const AudioContextClass =
-
-            window.AudioContext ||
-
-            window.webkitAudioContext;
-
-
-        if (
-            !AudioContextClass
-        ) {
-            return;
-        }
-
-
-        if (
-            !popAudioContext
-        ) {
-
-            popAudioContext =
-                new AudioContextClass();
-
-        }
-
-
-        if (
-            popAudioContext.state ===
-            "suspended"
-        ) {
-
-            popAudioContext.resume();
-
-        }
-
-    }
-
-    catch (
-        error
-    ) {
-
-        console.warn(
-            "Pop audio unavailable:",
-            error
-        );
-
-    }
-
-}
-
-
-
-/* =========================================================
-   POP SOUND
-========================================================= */
-
-function playBalloonPop() {
-
-
-    /*
-        لو عامل Mute
-    */
-
-    if (
-        music.muted
-    ) {
-        return;
-    }
-
-
-    if (
-        !popAudioContext
-    ) {
-        return;
-    }
-
-
-    try {
-
-        const now =
-            popAudioContext.currentTime;
-
+        /* =========================================================
+           SETTINGS
+        ========================================================= */
 
         /*
-            Short noise burst
+            Music volume
+            0.35 = 35%
         */
 
-        const duration =
-            0.07;
+        const MUSIC_VOLUME =
+            0.35;
 
 
-        const bufferLength =
 
-            Math.floor(
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
 
-                popAudioContext.sampleRate *
-                duration
-
+        const startScreen =
+            document.getElementById(
+                "startScreen"
             );
 
 
-        const buffer =
-
-            popAudioContext.createBuffer(
-                1,
-                bufferLength,
-                popAudioContext.sampleRate
+        const playBtn =
+            document.getElementById(
+                "playBtn"
             );
 
 
-        const data =
-
-            buffer.getChannelData(
-                0
+        const playError =
+            document.getElementById(
+                "playError"
             );
 
 
-        for (
-            let i = 0;
-            i < bufferLength;
-            i++
-        ) {
+        const audioControls =
+            document.getElementById(
+                "audioControls"
+            );
 
-            const fade =
 
-                1 -
-                i /
-                bufferLength;
+        const balloonLayer =
+            document.getElementById(
+                "balloonLayer"
+            );
 
 
-            data[i] =
+        const balloonHint =
+            document.getElementById(
+                "balloonHint"
+            );
 
-                (
-                    Math.random() *
-                    2 -
-                    1
-                ) *
 
-                fade;
+        const blowCandleBtn =
+            document.getElementById(
+                "blowCandleBtn"
+            );
 
-        }
 
+        const finalScreen =
+            document.getElementById(
+                "finalScreen"
+            );
 
-        const source =
 
-            popAudioContext
-                .createBufferSource();
+        const plate =
+            document.getElementById(
+                "plate"
+            );
 
 
-        const gain =
+        const layer1 =
+            document.getElementById(
+                "layer1"
+            );
 
-            popAudioContext
-                .createGain();
 
+        const layer2 =
+            document.getElementById(
+                "layer2"
+            );
 
-        const filter =
 
-            popAudioContext
-                .createBiquadFilter();
+        const layer3 =
+            document.getElementById(
+                "layer3"
+            );
 
 
-        filter.type =
-            "highpass";
+        const layer4 =
+            document.getElementById(
+                "layer4"
+            );
 
 
-        filter.frequency.value =
-            700;
+        const cream =
+            document.getElementById(
+                "cream"
+            );
 
 
-        gain.gain.setValueAtTime(
-            0.14,
-            now
-        );
+        const candle =
+            document.getElementById(
+                "candle"
+            );
 
 
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            now + duration
-        );
+        const flame =
+            document.getElementById(
+                "flame"
+            );
 
 
-        source.buffer =
-            buffer;
+        const message =
+            document.getElementById(
+                "message"
+            );
 
 
-        source.connect(
-            filter
-        );
+        const cakeShadow =
+            document.getElementById(
+                "cakeShadow"
+            );
 
 
-        filter.connect(
-            gain
-        );
+        const music =
+            document.getElementById(
+                "birthdayMusic"
+            );
 
 
-        gain.connect(
-            popAudioContext.destination
-        );
+        const muteBtn =
+            document.getElementById(
+                "muteBtn"
+            );
 
 
-        source.start(
-            now
-        );
+        const muteIcon =
+            document.getElementById(
+                "muteIcon"
+            );
 
-    }
 
-    catch (
-        error
-    ) {
+        const muteText =
+            document.getElementById(
+                "muteText"
+            );
 
-        console.warn(
-            "Pop sound error:",
-            error
-        );
 
-    }
+        const volumeSlider =
+            document.getElementById(
+                "volumeSlider"
+            );
 
-}
 
+        /* =========================================================
+           MUSIC
+        ========================================================= */
 
+        let desiredVolume =
+            MUSIC_VOLUME;
 
-/* =========================================================
-   UPDATE MUTE BUTTON
-========================================================= */
 
-function updateMuteButton() {
+        music.volume =
+            MUSIC_VOLUME;
 
-    if (
-        music.muted ||
-        music.volume === 0
-    ) {
 
-        muteIcon.textContent =
-            "🔇";
-
-
-        muteText.textContent =
-            "Muted";
-
-    }
-
-    else {
-
-        muteIcon.textContent =
-            "🔊";
-
-
-        muteText.textContent =
-            "Sound On";
-
-    }
-
-}
-
-
-
-/* =========================================================
-   START EXPERIENCE
-========================================================= */
-
-let experienceStarted =
-    false;
-
-
-let experienceEnded =
-    false;
-
-
-let blowButtonTimeout =
-    null;
-
-
-playBtn.addEventListener(
-    "click",
-    async () => {
-
-        if (
-            experienceStarted
-        ) {
-            return;
-        }
-
-
-        playBtn.disabled =
+        music.loop =
             true;
 
 
-        playBtn.textContent =
-            "Starting...";
-
-
-        playError.textContent =
-            "";
-
-
-        try {
-
-            /*
-                Prepare balloon pop audio
-                inside user interaction.
-            */
-
-            preparePopAudio();
-
-
-            /*
-                Start music
-            */
-
-            music.currentTime =
-                0;
-
-
-            music.volume =
-                desiredVolume;
-
-
-            music.muted =
-                false;
-
-
-            await music.play();
-
-
-            experienceStarted =
-                true;
-
-
-            /*
-                Hide intro
-            */
-
-            startScreen.classList.add(
-                "hide"
+        volumeSlider.value =
+            Math.round(
+                MUSIC_VOLUME *
+                100
             );
 
 
+
+        /* =========================================================
+           POP AUDIO
+        ========================================================= */
+
+        let popAudioContext =
+            null;
+
+
+        function preparePopAudio() {
+
+            try {
+
+                const AudioContextClass =
+
+                    window.AudioContext ||
+
+                    window.webkitAudioContext;
+
+
+                if (
+                    !AudioContextClass
+                ) {
+                    return;
+                }
+
+
+                if (
+                    !popAudioContext
+                ) {
+
+                    popAudioContext =
+                        new AudioContextClass();
+
+                }
+
+
+                if (
+                    popAudioContext.state ===
+                    "suspended"
+                ) {
+
+                    popAudioContext.resume();
+
+                }
+
+            }
+
+            catch (
+            error
+            ) {
+
+                console.warn(
+                    "Pop audio unavailable:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           POP SOUND
+        ========================================================= */
+
+        function playBalloonPop() {
+
+
             /*
-                Show audio controls
+                لو عامل Mute
+            */
+
+            if (
+                music.muted
+            ) {
+                return;
+            }
+
+
+            if (
+                !popAudioContext
+            ) {
+                return;
+            }
+
+
+            try {
+
+                const now =
+                    popAudioContext.currentTime;
+
+
+                /*
+                    Short noise burst
+                */
+
+                const duration =
+                    0.07;
+
+
+                const bufferLength =
+
+                    Math.floor(
+
+                        popAudioContext.sampleRate *
+                        duration
+
+                    );
+
+
+                const buffer =
+
+                    popAudioContext.createBuffer(
+                        1,
+                        bufferLength,
+                        popAudioContext.sampleRate
+                    );
+
+
+                const data =
+
+                    buffer.getChannelData(
+                        0
+                    );
+
+
+                for (
+                    let i = 0;
+                    i < bufferLength;
+                    i++
+                ) {
+
+                    const fade =
+
+                        1 -
+                        i /
+                        bufferLength;
+
+
+                    data[i] =
+
+                        (
+                            Math.random() *
+                            2 -
+                            1
+                        ) *
+
+                        fade;
+
+                }
+
+
+                const source =
+
+                    popAudioContext
+                        .createBufferSource();
+
+
+                const gain =
+
+                    popAudioContext
+                        .createGain();
+
+
+                const filter =
+
+                    popAudioContext
+                        .createBiquadFilter();
+
+
+                filter.type =
+                    "highpass";
+
+
+                filter.frequency.value =
+                    700;
+
+
+                gain.gain.setValueAtTime(
+                    0.14,
+                    now
+                );
+
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    now + duration
+                );
+
+
+                source.buffer =
+                    buffer;
+
+
+                source.connect(
+                    filter
+                );
+
+
+                filter.connect(
+                    gain
+                );
+
+
+                gain.connect(
+                    popAudioContext.destination
+                );
+
+
+                source.start(
+                    now
+                );
+
+            }
+
+            catch (
+            error
+            ) {
+
+                console.warn(
+                    "Pop sound error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           UPDATE MUTE BUTTON
+        ========================================================= */
+
+        function updateMuteButton() {
+
+            if (
+                music.muted ||
+                music.volume === 0
+            ) {
+
+                muteIcon.textContent =
+                    "🔇";
+
+
+                muteText.textContent =
+                    "Muted";
+
+            }
+
+            else {
+
+                muteIcon.textContent =
+                    "🔊";
+
+
+                muteText.textContent =
+                    "Sound On";
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           START EXPERIENCE
+        ========================================================= */
+
+        let experienceStarted =
+            false;
+
+
+        let experienceEnded =
+            false;
+
+
+        let blowButtonTimeout =
+            null;
+
+
+        playBtn.addEventListener(
+            "click",
+            async () => {
+
+                if (
+                    experienceStarted
+                ) {
+                    return;
+                }
+
+
+                playBtn.disabled =
+                    true;
+
+
+                playBtn.textContent =
+                    "Starting...";
+
+
+                playError.textContent =
+                    "";
+
+
+                try {
+
+                    /*
+                        Prepare balloon pop audio
+                        inside user interaction.
+                    */
+
+                    preparePopAudio();
+
+
+                    /*
+                        Start music
+                    */
+
+                    music.currentTime =
+                        0;
+
+
+                    music.volume =
+                        desiredVolume;
+
+
+                    music.muted =
+                        false;
+
+
+                    await music.play();
+
+
+                    experienceStarted =
+                        true;
+
+
+                    /*
+                        Hide intro
+                    */
+
+                    startScreen.classList.add(
+                        "hide"
+                    );
+
+
+                    /*
+                        Show audio controls
+                    */
+
+                    setTimeout(
+                        () => {
+
+                            audioControls.classList.add(
+                                "show"
+                            );
+
+                        },
+
+                        400
+                    );
+
+
+                    /*
+                        Start cake
+                    */
+
+                    buildCake();
+
+                }
+
+                catch (
+                error
+                ) {
+
+                    console.error(
+                        error
+                    );
+
+
+                    playBtn.disabled =
+                        false;
+
+
+                    playBtn.textContent =
+                        "▶ Try Again";
+
+
+                    playError.textContent =
+                        "Couldn't play happy.mp3";
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           MUTE
+        ========================================================= */
+
+        muteBtn.addEventListener(
+            "click",
+            event => {
+
+                event.stopPropagation();
+
+
+                music.muted =
+                    !music.muted;
+
+
+                /*
+                    Resume audio context
+                    if necessary.
+                */
+
+                if (
+                    !music.muted &&
+                    popAudioContext &&
+                    popAudioContext.state ===
+                    "suspended"
+                ) {
+
+                    popAudioContext.resume();
+
+                }
+
+
+                updateMuteButton();
+
+            }
+        );
+
+
+
+        /* =========================================================
+           VOLUME
+        ========================================================= */
+
+        volumeSlider.addEventListener(
+            "input",
+            () => {
+
+                const value =
+
+                    Number(
+                        volumeSlider.value
+                    );
+
+
+                desiredVolume =
+
+                    value /
+                    100;
+
+
+                music.volume =
+                    desiredVolume;
+
+
+                if (
+                    value === 0
+                ) {
+
+                    music.muted =
+                        true;
+
+                }
+
+                else {
+
+                    music.muted =
+                        false;
+
+                }
+
+
+                updateMuteButton();
+
+            }
+        );
+
+
+
+        /* =========================================================
+           WAIT
+        ========================================================= */
+
+        function wait(ms) {
+
+            return new Promise(
+
+                resolve =>
+
+                    setTimeout(
+                        resolve,
+                        ms
+                    )
+
+            );
+
+        }
+
+
+
+        /* =========================================================
+           BUILD CAKE
+        ========================================================= */
+
+        async function buildCake() {
+
+
+            /*
+                Plate
+            */
+
+            await wait(
+                250
+            );
+
+
+            plate.classList.add(
+                "show"
+            );
+
+
+            cakeShadow.classList.add(
+                "show"
+            );
+
+
+
+            /*
+                Layer 1
+            */
+
+            await wait(
+                450
+            );
+
+
+            layer1.classList.add(
+                "drop"
+            );
+
+
+
+            /*
+                Layer 2
+            */
+
+            await wait(
+                720
+            );
+
+
+            layer2.classList.add(
+                "drop"
+            );
+
+
+
+            /*
+                Layer 3
+            */
+
+            await wait(
+                720
+            );
+
+
+            layer3.classList.add(
+                "drop"
+            );
+
+
+
+            /*
+                Layer 4
+            */
+
+            await wait(
+                720
+            );
+
+
+            layer4.classList.add(
+                "drop"
+            );
+
+
+
+            /*
+                Cream
+            */
+
+            await wait(
+                720
+            );
+
+
+            cream.classList.add(
+                "drop"
+            );
+
+
+
+            /*
+                Candle
+            */
+
+            await wait(
+                750
+            );
+
+
+            candle.classList.add(
+                "drop"
+            );
+
+
+
+            /*
+                Flame
+            */
+
+            await wait(
+                650
+            );
+
+
+            flame.classList.add(
+                "show"
+            );
+
+
+
+            /*
+                Message
+            */
+
+            await wait(
+                500
+            );
+
+
+            message.classList.add(
+                "show"
+            );
+
+
+
+            /*
+                Celebration!
+            */
+
+            createConfetti(
+                140
+            );
+
+
+            startContinuousConfetti();
+
+
+            /*
+                Start balloons 🎈
+            */
+
+            startBalloons();
+
+
+            /*
+                Hint
             */
 
             setTimeout(
                 () => {
 
-                    audioControls.classList.add(
+                    balloonHint.classList.add(
                         "show"
                     );
+
+                },
+
+                800
+            );
+
+
+            /*
+                Keep balloon hint visible permanently
+            */
+
+
+            /*
+                Show the final button a little while
+                after the whole cake celebration starts.
+            */
+
+            blowButtonTimeout =
+                setTimeout(
+                    () => {
+
+                        if (
+                            !experienceEnded
+                        ) {
+
+                            blowCandleBtn.classList.add(
+                                "show"
+                            );
+
+                        }
+
+                    },
+
+                    10500
+                );
+
+        }
+
+
+
+        /* =========================================================
+           CONFETTI COLORS
+        ========================================================= */
+
+        const confettiColors = [
+
+            "#ff477e",
+            "#ffc43d",
+            "#8957ff",
+            "#45d9ff",
+            "#ffffff",
+            "#ff7448",
+            "#56dfa0",
+            "#ff5fa2",
+            "#ffd95a"
+
+        ];
+
+
+
+        /* =========================================================
+           CREATE CONFETTI
+        ========================================================= */
+
+        function createConfetti(
+            amount = 10
+        ) {
+
+            if (
+                experienceEnded
+            ) {
+                return;
+            }
+
+
+            for (
+                let i = 0;
+                i < amount;
+                i++
+            ) {
+
+                const item =
+
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "confetti";
+
+
+                item.style.left =
+
+                    Math.random() *
+                    100 +
+
+                    "vw";
+
+
+                item.style.width =
+
+                    (
+                        5 +
+                        Math.random() *
+                        8
+                    ) +
+
+                    "px";
+
+
+                item.style.height =
+
+                    (
+                        8 +
+                        Math.random() *
+                        15
+                    ) +
+
+                    "px";
+
+
+                item.style.background =
+
+                    confettiColors[
+
+                    Math.floor(
+
+                        Math.random() *
+                        confettiColors.length
+
+                    )
+
+                    ];
+
+
+                if (
+                    Math.random() >
+                    0.7
+                ) {
+
+                    item.style.borderRadius =
+                        "50%";
+
+                }
+
+
+                const duration =
+
+                    3.5 +
+
+                    Math.random() *
+                    3.5;
+
+
+                item.style.animationDuration =
+
+                    duration +
+
+                    "s";
+
+
+                item.style.animationDelay =
+
+                    Math.random() *
+                    0.5 +
+
+                    "s";
+
+
+                document.body.appendChild(
+                    item
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        item.remove();
+
+                    },
+
+                    (
+                        duration +
+                        1
+                    ) *
+                    1000
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           ENDLESS CONFETTI
+        ========================================================= */
+
+        let confettiInterval =
+            null;
+
+
+        function startContinuousConfetti() {
+
+            if (
+                experienceEnded
+            ) {
+                return;
+            }
+
+
+            if (
+                confettiInterval
+            ) {
+                return;
+            }
+
+
+            setTimeout(
+                () => {
+
+                    createConfetti(
+                        60
+                    );
+
+                },
+
+                800
+            );
+
+
+            confettiInterval =
+
+                setInterval(
+                    () => {
+
+                        createConfetti(
+
+                            5 +
+
+                            Math.floor(
+
+                                Math.random() *
+                                5
+
+                            )
+
+                        );
+
+                    },
+
+                    300
+                );
+
+        }
+
+
+
+        /* =========================================================
+           BALLOON COLORS
+        ========================================================= */
+
+        const balloonColors = [
+
+            "#ff5277",
+
+            "#ff8bb0",
+
+            "#ffb23f",
+
+            "#ffd85a",
+
+            "#8b6dff",
+
+            "#a77dff",
+
+            "#4cc9f0",
+
+            "#58d8c7",
+
+            "#79db73",
+
+            "#ff709f",
+
+            "#f26ed4"
+
+        ];
+
+
+
+        /* =========================================================
+           RANDOM
+        ========================================================= */
+
+        function randomBetween(
+            min,
+            max
+        ) {
+
+            return (
+
+                min +
+
+                Math.random() *
+                (
+                    max -
+                    min
+                )
+
+            );
+
+        }
+
+
+
+        /* =========================================================
+           CREATE BALLOON
+        ========================================================= */
+
+        function createBalloon(
+            fastStart = false
+        ) {
+
+            if (
+                experienceEnded
+            ) {
+                return;
+            }
+
+
+            const balloon =
+
+                document.createElement(
+                    "div"
+                );
+
+
+            balloon.className =
+                "balloon";
+
+
+            /*
+                Color
+            */
+
+            const color =
+
+                balloonColors[
+
+                Math.floor(
+
+                    Math.random() *
+                    balloonColors.length
+
+                )
+
+                ];
+
+
+            /*
+                Size
+            */
+
+            const width =
+
+                randomBetween(
+                    50,
+                    82
+                );
+
+
+            const height =
+
+                width *
+                randomBetween(
+                    1.18,
+                    1.32
+                );
+
+
+            /*
+                Horizontal position
+            */
+
+            const left =
+
+                randomBetween(
+                    3,
+                    92
+                );
+
+
+            /*
+                Speed
+            */
+
+            const duration =
+
+                randomBetween(
+                    9,
+                    15
+                );
+
+
+            /*
+                Sway movement
+            */
+
+            const swayStrength =
+
+                randomBetween(
+                    18,
+                    50
+                );
+
+
+            balloon.style.left =
+                left + "vw";
+
+
+            balloon.style.setProperty(
+                "--balloon-width",
+                width + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--balloon-height",
+                height + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--balloon-color",
+                color
+            );
+
+
+            balloon.style.setProperty(
+                "--duration",
+                duration + "s"
+            );
+
+
+            balloon.style.setProperty(
+                "--sway1",
+                randomBetween(
+                    -swayStrength,
+                    swayStrength
+                ) + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--sway2",
+                randomBetween(
+                    -swayStrength,
+                    swayStrength
+                ) + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--sway3",
+                randomBetween(
+                    -swayStrength,
+                    swayStrength
+                ) + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--sway4",
+                randomBetween(
+                    -swayStrength,
+                    swayStrength
+                ) + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--final-sway",
+                randomBetween(
+                    -swayStrength,
+                    swayStrength
+                ) + "px"
+            );
+
+
+            balloon.style.setProperty(
+                "--string-angle",
+                randomBetween(
+                    -5,
+                    5
+                ) + "deg"
+            );
+
+
+            /*
+                Shine
+            */
+
+            const shine =
+
+                document.createElement(
+                    "div"
+                );
+
+
+            shine.className =
+                "balloon-shine";
+
+
+            balloon.appendChild(
+                shine
+            );
+
+
+            /*
+                Add to layer
+            */
+
+            balloonLayer.appendChild(
+                balloon
+            );
+
+
+            /*
+                Initial balloons can start
+                slightly higher.
+            */
+
+            if (
+                fastStart
+            ) {
+
+                balloon.style.animationDelay =
+
+                    "-" +
+
+                    randomBetween(
+                        0,
+                        3.5
+                    ) +
+
+                    "s";
+
+            }
+
+
+            /*
+                Pop!
+            */
+
+            balloon.addEventListener(
+                "pointerdown",
+                event => {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+
+                    popBalloon(
+                        balloon,
+                        color
+                    );
+
+                }
+            );
+
+
+            /*
+                Cleanup when it leaves screen
+            */
+
+            balloon.addEventListener(
+                "animationend",
+                () => {
+
+                    balloon.remove();
+
+                }
+            );
+
+        }
+
+
+
+        /* =========================================================
+           POP BALLOON
+        ========================================================= */
+
+        function popBalloon(
+            balloon,
+            color
+        ) {
+
+            if (
+                experienceEnded
+            ) {
+                return;
+            }
+
+
+            if (
+                balloon.classList.contains(
+                    "popping"
+                )
+            ) {
+                return;
+            }
+
+
+            const rect =
+
+                balloon
+                    .getBoundingClientRect();
+
+
+            const x =
+
+                rect.left +
+
+                rect.width /
+                2;
+
+
+            const y =
+
+                rect.top +
+
+                rect.height /
+                2;
+
+
+            /*
+                Pop sound
+            */
+
+            playBalloonPop();
+
+
+            /*
+                Flash
+            */
+
+            createPopFlash(
+                x,
+                y
+            );
+
+
+            /*
+                Pieces
+            */
+
+            createBalloonPieces(
+                x,
+                y,
+                color
+            );
+
+
+            /*
+                Hide balloon
+            */
+
+            balloon.classList.add(
+                "popping"
+            );
+
+
+            setTimeout(
+                () => {
+
+                    balloon.remove();
+
+                },
+
+                100
+            );
+
+        }
+
+
+
+        /* =========================================================
+           POP FLASH
+        ========================================================= */
+
+        function createPopFlash(
+            x,
+            y
+        ) {
+
+            const flash =
+
+                document.createElement(
+                    "div"
+                );
+
+
+            flash.className =
+                "pop-flash";
+
+
+            flash.style.left =
+                x + "px";
+
+
+            flash.style.top =
+                y + "px";
+
+
+            document.body.appendChild(
+                flash
+            );
+
+
+            setTimeout(
+                () => {
+
+                    flash.remove();
 
                 },
 
                 400
             );
 
-
-            /*
-                Start cake
-            */
-
-            buildCake();
-
         }
 
-        catch (
-            error
+
+
+        /* =========================================================
+           BALLOON PIECES
+        ========================================================= */
+
+        function createBalloonPieces(
+            x,
+            y,
+            color
         ) {
 
-            console.error(
-                error
-            );
+            const pieces =
+                11;
 
 
-            playBtn.disabled =
-                false;
+            for (
+                let i = 0;
+                i < pieces;
+                i++
+            ) {
 
+                const piece =
 
-            playBtn.textContent =
-                "▶ Try Again";
-
-
-            playError.textContent =
-                "Couldn't play happy.mp3";
-
-        }
-
-    }
-);
-
-
-
-/* =========================================================
-   MUTE
-========================================================= */
-
-muteBtn.addEventListener(
-    "click",
-    event => {
-
-        event.stopPropagation();
-
-
-        music.muted =
-            !music.muted;
-
-
-        /*
-            Resume audio context
-            if necessary.
-        */
-
-        if (
-            !music.muted &&
-            popAudioContext &&
-            popAudioContext.state ===
-            "suspended"
-        ) {
-
-            popAudioContext.resume();
-
-        }
-
-
-        updateMuteButton();
-
-    }
-);
-
-
-
-/* =========================================================
-   VOLUME
-========================================================= */
-
-volumeSlider.addEventListener(
-    "input",
-    () => {
-
-        const value =
-
-            Number(
-                volumeSlider.value
-            );
-
-
-        desiredVolume =
-
-            value /
-            100;
-
-
-        music.volume =
-            desiredVolume;
-
-
-        if (
-            value === 0
-        ) {
-
-            music.muted =
-                true;
-
-        }
-
-        else {
-
-            music.muted =
-                false;
-
-        }
-
-
-        updateMuteButton();
-
-    }
-);
-
-
-
-/* =========================================================
-   WAIT
-========================================================= */
-
-function wait(ms) {
-
-    return new Promise(
-
-        resolve =>
-
-            setTimeout(
-                resolve,
-                ms
-            )
-
-    );
-
-}
-
-
-
-/* =========================================================
-   BUILD CAKE
-========================================================= */
-
-async function buildCake() {
-
-
-    /*
-        Plate
-    */
-
-    await wait(
-        250
-    );
-
-
-    plate.classList.add(
-        "show"
-    );
-
-
-    cakeShadow.classList.add(
-        "show"
-    );
-
-
-
-    /*
-        Layer 1
-    */
-
-    await wait(
-        450
-    );
-
-
-    layer1.classList.add(
-        "drop"
-    );
-
-
-
-    /*
-        Layer 2
-    */
-
-    await wait(
-        720
-    );
-
-
-    layer2.classList.add(
-        "drop"
-    );
-
-
-
-    /*
-        Layer 3
-    */
-
-    await wait(
-        720
-    );
-
-
-    layer3.classList.add(
-        "drop"
-    );
-
-
-
-    /*
-        Layer 4
-    */
-
-    await wait(
-        720
-    );
-
-
-    layer4.classList.add(
-        "drop"
-    );
-
-
-
-    /*
-        Cream
-    */
-
-    await wait(
-        720
-    );
-
-
-    cream.classList.add(
-        "drop"
-    );
-
-
-
-    /*
-        Candle
-    */
-
-    await wait(
-        750
-    );
-
-
-    candle.classList.add(
-        "drop"
-    );
-
-
-
-    /*
-        Flame
-    */
-
-    await wait(
-        650
-    );
-
-
-    flame.classList.add(
-        "show"
-    );
-
-
-
-    /*
-        Message
-    */
-
-    await wait(
-        500
-    );
-
-
-    message.classList.add(
-        "show"
-    );
-
-
-
-    /*
-        Celebration!
-    */
-
-    createConfetti(
-        140
-    );
-
-
-    startContinuousConfetti();
-
-
-    /*
-        Start balloons 🎈
-    */
-
-    startBalloons();
-
-
-    /*
-        Hint
-    */
-
-    setTimeout(
-        () => {
-
-            balloonHint.classList.add(
-                "show"
-            );
-
-        },
-
-        800
-    );
-
-
-    /*
-        Keep balloon hint visible permanently
-    */
-
-
-    /*
-        Show the final button a little while
-        after the whole cake celebration starts.
-    */
-
-    blowButtonTimeout =
-        setTimeout(
-            () => {
-
-                if (
-                    !experienceEnded
-                ) {
-
-                    blowCandleBtn.classList.add(
-                        "show"
+                    document.createElement(
+                        "div"
                     );
 
-                }
 
-            },
-
-            9500
-        );
-
-}
+                piece.className =
+                    "balloon-piece";
 
 
-
-/* =========================================================
-   CONFETTI COLORS
-========================================================= */
-
-const confettiColors = [
-
-    "#ff477e",
-    "#ffc43d",
-    "#8957ff",
-    "#45d9ff",
-    "#ffffff",
-    "#ff7448",
-    "#56dfa0",
-    "#ff5fa2",
-    "#ffd95a"
-
-];
+                piece.style.left =
+                    x + "px";
 
 
-
-/* =========================================================
-   CREATE CONFETTI
-========================================================= */
-
-function createConfetti(
-    amount = 10
-) {
-
-    if (
-        experienceEnded
-    ) {
-        return;
-    }
+                piece.style.top =
+                    y + "px";
 
 
-    for (
-        let i = 0;
-        i < amount;
-        i++
-    ) {
-
-        const item =
-
-            document.createElement(
-                "div"
-            );
+                piece.style.setProperty(
+                    "--piece-color",
+                    color
+                );
 
 
-        item.className =
-            "confetti";
-
-
-        item.style.left =
-
-            Math.random() *
-            100 +
-
-            "vw";
-
-
-        item.style.width =
-
-            (
-                5 +
-                Math.random() *
-                8
-            ) +
-
-            "px";
-
-
-        item.style.height =
-
-            (
-                8 +
-                Math.random() *
-                15
-            ) +
-
-            "px";
-
-
-        item.style.background =
-
-            confettiColors[
-
-                Math.floor(
+                const angle =
 
                     Math.random() *
-                    confettiColors.length
+                    Math.PI *
+                    2;
 
-                )
 
-            ];
+                const distance =
 
-
-        if (
-            Math.random() >
-            0.7
-        ) {
-
-            item.style.borderRadius =
-                "50%";
-
-        }
-
-
-        const duration =
-
-            3.5 +
-
-            Math.random() *
-            3.5;
-
-
-        item.style.animationDuration =
-
-            duration +
-
-            "s";
-
-
-        item.style.animationDelay =
-
-            Math.random() *
-            0.5 +
-
-            "s";
-
-
-        document.body.appendChild(
-            item
-        );
-
-
-        setTimeout(
-            () => {
-
-                item.remove();
-
-            },
-
-            (
-                duration +
-                1
-            ) *
-            1000
-        );
-
-    }
-
-}
-
-
-
-/* =========================================================
-   ENDLESS CONFETTI
-========================================================= */
-
-let confettiInterval =
-    null;
-
-
-function startContinuousConfetti() {
-
-    if (
-        experienceEnded
-    ) {
-        return;
-    }
-
-
-    if (
-        confettiInterval
-    ) {
-        return;
-    }
-
-
-    setTimeout(
-        () => {
-
-            createConfetti(
-                60
-            );
-
-        },
-
-        800
-    );
-
-
-    confettiInterval =
-
-        setInterval(
-            () => {
-
-                createConfetti(
-
-                    5 +
-
-                    Math.floor(
-
-                        Math.random() *
-                        5
-
-                    )
-
-                );
-
-            },
-
-            300
-        );
-
-}
-
-
-
-/* =========================================================
-   BALLOON COLORS
-========================================================= */
-
-const balloonColors = [
-
-    "#ff5277",
-
-    "#ff8bb0",
-
-    "#ffb23f",
-
-    "#ffd85a",
-
-    "#8b6dff",
-
-    "#a77dff",
-
-    "#4cc9f0",
-
-    "#58d8c7",
-
-    "#79db73",
-
-    "#ff709f",
-
-    "#f26ed4"
-
-];
-
-
-
-/* =========================================================
-   RANDOM
-========================================================= */
-
-function randomBetween(
-    min,
-    max
-) {
-
-    return (
-
-        min +
-
-        Math.random() *
-        (
-            max -
-            min
-        )
-
-    );
-
-}
-
-
-
-/* =========================================================
-   CREATE BALLOON
-========================================================= */
-
-function createBalloon(
-    fastStart = false
-) {
-
-    if (
-        experienceEnded
-    ) {
-        return;
-    }
-
-
-    const balloon =
-
-        document.createElement(
-            "div"
-        );
-
-
-    balloon.className =
-        "balloon";
-
-
-    /*
-        Color
-    */
-
-    const color =
-
-        balloonColors[
-
-            Math.floor(
-
-                Math.random() *
-                balloonColors.length
-
-            )
-
-        ];
-
-
-    /*
-        Size
-    */
-
-    const width =
-
-        randomBetween(
-            50,
-            82
-        );
-
-
-    const height =
-
-        width *
-        randomBetween(
-            1.18,
-            1.32
-        );
-
-
-    /*
-        Horizontal position
-    */
-
-    const left =
-
-        randomBetween(
-            3,
-            92
-        );
-
-
-    /*
-        Speed
-    */
-
-    const duration =
-
-        randomBetween(
-            9,
-            15
-        );
-
-
-    /*
-        Sway movement
-    */
-
-    const swayStrength =
-
-        randomBetween(
-            18,
-            50
-        );
-
-
-    balloon.style.left =
-        left + "vw";
-
-
-    balloon.style.setProperty(
-        "--balloon-width",
-        width + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--balloon-height",
-        height + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--balloon-color",
-        color
-    );
-
-
-    balloon.style.setProperty(
-        "--duration",
-        duration + "s"
-    );
-
-
-    balloon.style.setProperty(
-        "--sway1",
-        randomBetween(
-            -swayStrength,
-            swayStrength
-        ) + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--sway2",
-        randomBetween(
-            -swayStrength,
-            swayStrength
-        ) + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--sway3",
-        randomBetween(
-            -swayStrength,
-            swayStrength
-        ) + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--sway4",
-        randomBetween(
-            -swayStrength,
-            swayStrength
-        ) + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--final-sway",
-        randomBetween(
-            -swayStrength,
-            swayStrength
-        ) + "px"
-    );
-
-
-    balloon.style.setProperty(
-        "--string-angle",
-        randomBetween(
-            -5,
-            5
-        ) + "deg"
-    );
-
-
-    /*
-        Shine
-    */
-
-    const shine =
-
-        document.createElement(
-            "div"
-        );
-
-
-    shine.className =
-        "balloon-shine";
-
-
-    balloon.appendChild(
-        shine
-    );
-
-
-    /*
-        Add to layer
-    */
-
-    balloonLayer.appendChild(
-        balloon
-    );
-
-
-    /*
-        Initial balloons can start
-        slightly higher.
-    */
-
-    if (
-        fastStart
-    ) {
-
-        balloon.style.animationDelay =
-
-            "-" +
-
-            randomBetween(
-                0,
-                3.5
-            ) +
-
-            "s";
-
-    }
-
-
-    /*
-        Pop!
-    */
-
-    balloon.addEventListener(
-        "pointerdown",
-        event => {
-
-            event.preventDefault();
-
-            event.stopPropagation();
-
-
-            popBalloon(
-                balloon,
-                color
-            );
-
-        }
-    );
-
-
-    /*
-        Cleanup when it leaves screen
-    */
-
-    balloon.addEventListener(
-        "animationend",
-        () => {
-
-            balloon.remove();
-
-        }
-    );
-
-}
-
-
-
-/* =========================================================
-   POP BALLOON
-========================================================= */
-
-function popBalloon(
-    balloon,
-    color
-) {
-
-    if (
-        experienceEnded
-    ) {
-        return;
-    }
-
-
-    if (
-        balloon.classList.contains(
-            "popping"
-        )
-    ) {
-        return;
-    }
-
-
-    const rect =
-
-        balloon
-            .getBoundingClientRect();
-
-
-    const x =
-
-        rect.left +
-
-        rect.width /
-        2;
-
-
-    const y =
-
-        rect.top +
-
-        rect.height /
-        2;
-
-
-    /*
-        Pop sound
-    */
-
-    playBalloonPop();
-
-
-    /*
-        Flash
-    */
-
-    createPopFlash(
-        x,
-        y
-    );
-
-
-    /*
-        Pieces
-    */
-
-    createBalloonPieces(
-        x,
-        y,
-        color
-    );
-
-
-    /*
-        Hide balloon
-    */
-
-    balloon.classList.add(
-        "popping"
-    );
-
-
-    setTimeout(
-        () => {
-
-            balloon.remove();
-
-        },
-
-        100
-    );
-
-}
-
-
-
-/* =========================================================
-   POP FLASH
-========================================================= */
-
-function createPopFlash(
-    x,
-    y
-) {
-
-    const flash =
-
-        document.createElement(
-            "div"
-        );
-
-
-    flash.className =
-        "pop-flash";
-
-
-    flash.style.left =
-        x + "px";
-
-
-    flash.style.top =
-        y + "px";
-
-
-    document.body.appendChild(
-        flash
-    );
-
-
-    setTimeout(
-        () => {
-
-            flash.remove();
-
-        },
-
-        400
-    );
-
-}
-
-
-
-/* =========================================================
-   BALLOON PIECES
-========================================================= */
-
-function createBalloonPieces(
-    x,
-    y,
-    color
-) {
-
-    const pieces =
-        11;
-
-
-    for (
-        let i = 0;
-        i < pieces;
-        i++
-    ) {
-
-        const piece =
-
-            document.createElement(
-                "div"
-            );
-
-
-        piece.className =
-            "balloon-piece";
-
-
-        piece.style.left =
-            x + "px";
-
-
-        piece.style.top =
-            y + "px";
-
-
-        piece.style.setProperty(
-            "--piece-color",
-            color
-        );
-
-
-        const angle =
-
-            Math.random() *
-            Math.PI *
-            2;
-
-
-        const distance =
-
-            randomBetween(
-                35,
-                100
-            );
-
-
-        const dx =
-
-            Math.cos(
-                angle
-            ) *
-            distance;
-
-
-        const dy =
-
-            Math.sin(
-                angle
-            ) *
-            distance;
-
-
-        piece.style.setProperty(
-            "--piece-x",
-            dx + "px"
-        );
-
-
-        piece.style.setProperty(
-            "--piece-y",
-            dy + "px"
-        );
-
-
-        piece.style.setProperty(
-            "--piece-rotate",
-            randomBetween(
-                -240,
-                240
-            ) + "deg"
-        );
-
-
-        piece.style.width =
-
-            randomBetween(
-                5,
-                12
-            ) +
-
-            "px";
-
-
-        piece.style.height =
-
-            randomBetween(
-                7,
-                15
-            ) +
-
-            "px";
-
-
-        document.body.appendChild(
-            piece
-        );
-
-
-        setTimeout(
-            () => {
-
-                piece.remove();
-
-            },
-
-            700
-        );
-
-    }
-
-}
-
-
-
-/* =========================================================
-   CONTINUOUS BALLOONS
-========================================================= */
-
-let balloonInterval =
-    null;
-
-
-function startBalloons() {
-
-    if (
-        experienceEnded
-    ) {
-        return;
-    }
-
-
-    if (
-        balloonInterval
-    ) {
-        return;
-    }
-
-
-    /*
-        Several balloons immediately
-        so the effect is visible.
-    */
-
-    for (
-        let i = 0;
-        i < 10;
-        i++
-    ) {
-
-        setTimeout(
-            () => {
-
-                createBalloon(
-                    true
-                );
-
-            },
-
-            i * 140
-        );
-
-    }
-
-
-    /*
-        Then keep making new balloons.
-    */
-
-    balloonInterval =
-
-        setInterval(
-            () => {
-
-                createBalloon();
-
-
-                /*
-                    Sometimes two together
-                */
-
-                if (
-                    Math.random() >
-                    0.72
-                ) {
-
-                    setTimeout(
-                        () => {
-
-                            createBalloon();
-
-                        },
-
-                        250
+                    randomBetween(
+                        35,
+                        100
                     );
 
-                }
 
-            },
+                const dx =
 
-            1050
-        );
-
-}
-
+                    Math.cos(
+                        angle
+                    ) *
+                    distance;
 
 
+                const dy =
 
-/* =========================================================
-   FINISH EXPERIENCE / BLOW OUT CANDLE
-========================================================= */
-
-function finishExperience() {
-
-    if (
-        experienceEnded
-    ) {
-        return;
-    }
+                    Math.sin(
+                        angle
+                    ) *
+                    distance;
 
 
-    experienceEnded =
-        true;
+                piece.style.setProperty(
+                    "--piece-x",
+                    dx + "px"
+                );
 
 
-    document.body.classList.add(
-        "experience-finished"
-    );
+                piece.style.setProperty(
+                    "--piece-y",
+                    dy + "px"
+                );
 
 
-    /*
-        Hide the side button immediately.
-    */
-
-    blowCandleBtn.classList.remove(
-        "show"
-    );
-
-
-    blowCandleBtn.classList.add(
-        "finished"
-    );
+                piece.style.setProperty(
+                    "--piece-rotate",
+                    randomBetween(
+                        -240,
+                        240
+                    ) + "deg"
+                );
 
 
-    /*
-        Stop any pending button timer.
-    */
+                piece.style.width =
 
-    if (
-        blowButtonTimeout
-    ) {
+                    randomBetween(
+                        5,
+                        12
+                    ) +
 
-        clearTimeout(
-            blowButtonTimeout
-        );
+                    "px";
 
 
-        blowButtonTimeout =
-            null;
+                piece.style.height =
 
-    }
+                    randomBetween(
+                        7,
+                        15
+                    ) +
 
-
-    /*
-        أهم حاجة:
-        الأغنية تقف فور الضغط،
-        وبالتالي الشاشة النهائية مفيهاش موسيقى.
-    */
-
-    music.pause();
+                    "px";
 
 
-    /*
-        Blow out the candle first.
-    */
-
-    flame.classList.add(
-        "blown-out"
-    );
+                document.body.appendChild(
+                    piece
+                );
 
 
-    candle.classList.add(
-        "extinguished"
-    );
+                setTimeout(
+                    () => {
 
+                        piece.remove();
 
-    /*
-        Stop creating new confetti.
-    */
+                    },
 
-    if (
-        confettiInterval
-    ) {
-
-        clearInterval(
-            confettiInterval
-        );
-
-
-        confettiInterval =
-            null;
-
-    }
-
-
-    /*
-        Stop creating new balloons.
-    */
-
-    if (
-        balloonInterval
-    ) {
-
-        clearInterval(
-            balloonInterval
-        );
-
-
-        balloonInterval =
-            null;
-
-    }
-
-
-    /*
-        Remove celebration elements already moving.
-    */
-
-    document
-        .querySelectorAll(
-            ".confetti, .balloon, .balloon-piece, .pop-flash"
-        )
-        .forEach(
-            element => {
-
-                element.remove();
+                    700
+                );
 
             }
-        );
+
+        }
 
 
-    /*
-        Hide helper text + audio controls.
-    */
 
-    balloonHint.classList.remove(
-        "show"
-    );
+        /* =========================================================
+           CONTINUOUS BALLOONS
+        ========================================================= */
 
-
-    audioControls.classList.remove(
-        "show"
-    );
+        let balloonInterval =
+            null;
 
 
-    /*
-        Stop the balloon-pop AudioContext.
-    */
+        function startBalloons() {
 
-    if (
-        popAudioContext &&
-        popAudioContext.state ===
-        "running"
-    ) {
-
-        popAudioContext.suspend()
-            .catch(
-                () => {}
-            );
-
-    }
+            if (
+                experienceEnded
+            ) {
+                return;
+            }
 
 
-    /*
-        Give the flame a moment to go out,
-        then slide/fade the whole cake away.
-    */
+            if (
+                balloonInterval
+            ) {
+                return;
+            }
 
-    setTimeout(
-        () => {
+
+            /*
+                Several balloons immediately
+                so the effect is visible.
+            */
+
+            for (
+                let i = 0;
+                i < 10;
+                i++
+            ) {
+
+                setTimeout(
+                    () => {
+
+                        createBalloon(
+                            true
+                        );
+
+                    },
+
+                    i * 140
+                );
+
+            }
+
+
+            /*
+                Then keep making new balloons.
+            */
+
+            balloonInterval =
+
+                setInterval(
+                    () => {
+
+                        createBalloon();
+
+
+                        /*
+                            Sometimes two together
+                        */
+
+                        if (
+                            Math.random() >
+                            0.72
+                        ) {
+
+                            setTimeout(
+                                () => {
+
+                                    createBalloon();
+
+                                },
+
+                                250
+                            );
+
+                        }
+
+                    },
+
+                    1050
+                );
+
+        }
+
+
+
+
+        /* =========================================================
+           FINISH EXPERIENCE / BLOW OUT CANDLE
+        ========================================================= */
+
+        function finishExperience() {
+
+            if (
+                experienceEnded
+            ) {
+                return;
+            }
+
+
+            experienceEnded =
+                true;
+
 
             document.body.classList.add(
-                "ending-cake"
+                "experience-finished"
             );
 
-        },
 
-        420
-    );
+            /*
+                Hide the side button immediately.
+            */
 
-
-    /*
-        After the cake disappears,
-        show the second screen.
-
-        No music is restarted here.
-    */
-
-    setTimeout(
-        () => {
-
-            finalScreen.classList.add(
+            blowCandleBtn.classList.remove(
                 "show"
             );
 
-        },
 
-        1050
-    );
+            blowCandleBtn.classList.add(
+                "finished"
+            );
 
-}
-
-
-blowCandleBtn.addEventListener(
-    "click",
-    event => {
-
-        event.preventDefault();
-
-        event.stopPropagation();
-
-
-        finishExperience();
-
-    }
-);
-
-
-
-/* =========================================================
-   PAUSE BACKGROUND EFFECTS WHEN TAB HIDDEN
-========================================================= */
-
-document.addEventListener(
-    "visibilitychange",
-    () => {
-
-        if (
-            document.hidden
-        ) {
 
             /*
-                Stop creating new confetti
+                Stop any pending button timer.
+            */
+
+            if (
+                blowButtonTimeout
+            ) {
+
+                clearTimeout(
+                    blowButtonTimeout
+                );
+
+
+                blowButtonTimeout =
+                    null;
+
+            }
+
+
+            /*
+                أهم حاجة:
+                الأغنية تقف فور الضغط،
+                وبالتالي الشاشة النهائية مفيهاش موسيقى.
+            */
+
+            music.pause();
+
+
+            /*
+                Blow out the candle first.
+            */
+
+            flame.classList.add(
+                "blown-out"
+            );
+
+
+            candle.classList.add(
+                "extinguished"
+            );
+
+
+            /*
+                Stop creating new confetti.
             */
 
             if (
@@ -4585,7 +4050,7 @@ document.addEventListener(
 
 
             /*
-                Stop creating new balloons
+                Stop creating new balloons.
             */
 
             if (
@@ -4602,34 +4067,189 @@ document.addEventListener(
 
             }
 
-        }
 
-        else if (
-            experienceStarted &&
-            !experienceEnded &&
-            message.classList.contains(
+            /*
+                Remove celebration elements already moving.
+            */
+
+            document
+                .querySelectorAll(
+                    ".confetti, .balloon, .balloon-piece, .pop-flash"
+                )
+                .forEach(
+                    element => {
+
+                        element.remove();
+
+                    }
+                );
+
+
+            /*
+                Hide helper text + audio controls.
+            */
+
+            balloonHint.classList.remove(
                 "show"
-            )
-        ) {
+            );
 
-            startContinuousConfetti();
 
-            startBalloons();
+            audioControls.classList.remove(
+                "show"
+            );
+
+
+            /*
+                Stop the balloon-pop AudioContext.
+            */
+
+            if (
+                popAudioContext &&
+                popAudioContext.state ===
+                "running"
+            ) {
+
+                popAudioContext.suspend()
+                    .catch(
+                        () => { }
+                    );
+
+            }
+
+
+            /*
+                Give the flame a moment to go out,
+                then slide/fade the whole cake away.
+            */
+
+            setTimeout(
+                () => {
+
+                    document.body.classList.add(
+                        "ending-cake"
+                    );
+
+                },
+
+                420
+            );
+
+
+            /*
+                After the cake disappears,
+                show the second screen.
+        
+                No music is restarted here.
+            */
+
+            setTimeout(
+                () => {
+
+                    finalScreen.classList.add(
+                        "show"
+                    );
+
+                },
+
+                1050
+            );
 
         }
 
-    }
-);
+
+        blowCandleBtn.addEventListener(
+            "click",
+            event => {
+
+                event.preventDefault();
+
+                event.stopPropagation();
+
+
+                finishExperience();
+
+            }
+        );
 
 
 
-/* =========================================================
-   INITIAL UI
-========================================================= */
+        /* =========================================================
+           PAUSE BACKGROUND EFFECTS WHEN TAB HIDDEN
+        ========================================================= */
 
-updateMuteButton();
+        document.addEventListener(
+            "visibilitychange",
+            () => {
 
-</script>
+                if (
+                    document.hidden
+                ) {
+
+                    /*
+                        Stop creating new confetti
+                    */
+
+                    if (
+                        confettiInterval
+                    ) {
+
+                        clearInterval(
+                            confettiInterval
+                        );
+
+
+                        confettiInterval =
+                            null;
+
+                    }
+
+
+                    /*
+                        Stop creating new balloons
+                    */
+
+                    if (
+                        balloonInterval
+                    ) {
+
+                        clearInterval(
+                            balloonInterval
+                        );
+
+
+                        balloonInterval =
+                            null;
+
+                    }
+
+                }
+
+                else if (
+                    experienceStarted &&
+                    !experienceEnded &&
+                    message.classList.contains(
+                        "show"
+                    )
+                ) {
+
+                    startContinuousConfetti();
+
+                    startBalloons();
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           INITIAL UI
+        ========================================================= */
+
+        updateMuteButton();
+
+    </script>
 
 </body>
 
